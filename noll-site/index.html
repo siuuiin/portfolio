@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOLL — Quiet Scents</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="site-nav refined-nav">
+    <div class="nav-left">
+      <a href="index.html" class="brand-mark">NOLL</a>
+    </div>
+    <nav class="nav-links" aria-label="main navigation">
+      <button class="nav-menu" type="button" aria-label="메뉴 열기">Menu</button>
+      <a href="#scents">Scents</a>
+      <a href="#story">Story</a>
+      <a href="#journal">Journal</a>
+    </nav>
+    <div class="nav-utility">
+      <form class="nav-search" role="search" data-search-form>
+        <button class="nav-search-trigger" type="button" data-search-toggle aria-expanded="false">Search</button>
+        <div class="nav-search-box" aria-hidden="true">
+          <input type="search" data-search-input placeholder="Search" autocomplete="off" />
+          <button class="nav-search-submit" type="submit" aria-label="검색하기">⌕</button>
+        </div>
+      </form>
+      <button class="nav-plain" type="button">Account</button>
+      <button class="nav-cart" type="button" data-cart-open>Cart <span data-cart-count>0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero refined-hero" id="top">
+      <div class="hero-copy-area">
+        <p class="eyebrow">Genderless niche perfume</p>
+        <h1>NOLL</h1>
+        <p class="hero-copy">
+          조용히 남는 향을 위한 세 가지 무드. 자연의 결은 남기되, 화면의 구조는 더 선명하고 정제되게 다듬었습니다.
+        </p>
+        <div class="hero-actions">
+          <a class="button dark" href="#scents">Shop collection</a>
+          <a class="button glass" href="#story">Read story</a>
+        </div>
+      </div>
+      <aside class="hero-index" aria-label="NOLL collection index">
+        <a href="veil.html"><span>01</span><strong>VEIL</strong><em>Neroli / Air / Green</em></a>
+        <a href="wood.html"><span>02</span><strong>WOOD</strong><em>Neroli / Wood / Skin</em></a>
+        <a href="dusk.html"><span>03</span><strong>DUSK</strong><em>Neroli / Spice / Amber</em></a>
+      </aside>
+    </section>
+
+    <section class="section collection-section" id="scents">
+      <div class="collection-kicker">
+        <a href="#story">Home</a>
+        <span>/</span>
+        <strong>Perfume</strong>
+      </div>
+      <div class="section-head collection-head">
+        <div>
+          <p class="eyebrow">Collection</p>
+          <h2>Perfume</h2>
+        </div>
+        <p>
+          01 VEIL은 투명한 공기감, 02 WOOD는 따뜻한 피부 온도, 03 DUSK는 늦은 오후의 잔향을 담았습니다. 각 제품을 클릭하면 해당 상세페이지로 이동합니다.
+        </p>
+      </div>
+      <div class="product-grid refined-product-grid">
+        <a class="product-card" href="veil.html" aria-label="NOLL 01 VEIL 상세페이지 열기">
+          <div class="card-meta"><span>01</span><span>VEIL</span></div>
+          <div class="product-visual">
+            <img class="product-image" src="assets/product-01-veil.webp" alt="NOLL 01 VEIL perfume bottle" />
+          </div>
+          <div>
+            <h3>VEIL</h3>
+            <p>깨끗한 공기, 연한 잎사귀, 살짝 퍼지는 화이트 머스크. 가장 가볍고 투명한 시작.</p>
+            <div class="notes"><span>Neroli</span><span>Bergamot</span><span>Tea</span><span>White Musk</span></div>
+            <div class="product-buyline"><span>₩89,000</span><span>50 ml</span></div>
+          </div>
+        </a>
+
+        <a class="product-card" href="wood.html" aria-label="NOLL 02 WOOD 상세페이지 열기">
+          <div class="card-meta"><span>02</span><span>WOOD</span></div>
+          <div class="product-visual">
+            <img class="product-image" src="assets/product-02-wood.webp" alt="NOLL 02 WOOD perfume bottle" />
+          </div>
+          <div>
+            <h3>WOOD</h3>
+            <p>부드러운 우디 노트와 피부 위에 남는 머스크. 데일리로 가장 균형감 있게 남는 향.</p>
+            <div class="notes"><span>Neroli</span><span>Cedarwood</span><span>Sandalwood</span><span>Iris</span></div>
+            <div class="product-buyline"><span>₩89,000</span><span>50 ml</span></div>
+          </div>
+        </a>
+
+        <a class="product-card" href="dusk.html" aria-label="NOLL 03 DUSK 상세페이지 열기">
+          <div class="card-meta"><span>03</span><span>DUSK</span></div>
+          <div class="product-visual">
+            <img class="product-image" src="assets/product-03-dusk.webp" alt="NOLL 03 DUSK perfume bottle" />
+          </div>
+          <div>
+            <h3>DUSK</h3>
+            <p>핑크 페퍼, 앰버, 통카빈의 낮은 온도감. 저녁 무드처럼 조용하고 깊게 남는 향.</p>
+            <div class="notes"><span>Pink Pepper</span><span>Dry Woods</span><span>Amber</span><span>Tonka Bean</span></div>
+            <div class="product-buyline"><span>₩89,000</span><span>50 ml</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="story section editorial-story" id="story">
+      <div class="story-visual">
+        <div class="story-line">NOLL / QUIET SCENTS</div>
+      </div>
+      <div class="story-text">
+        <p class="eyebrow">About NOLL</p>
+        <h2>For the hours you keep only for yourself.</h2>
+        <p>
+          NOLL은 향을 과하게 설명하지 않습니다. 대신 하루 중 가장 사적인 순간에 어울리는 질감, 온도, 빛의 방향을 상상합니다.
+        </p>
+        <p>
+          네롤리의 맑은 시작 위에 우디, 머스크, 앰버의 잔향을 얹어 도시적이지만 차갑지만은 않은 향을 만듭니다. 깨끗하고 현대적이되, 피부에 가까운 따뜻함을 남기는 것이 NOLL의 방식입니다.
+        </p>
+        <dl class="brand-facts">
+          <div><dt>Category</dt><dd>Eau de parfum</dd></div>
+          <div><dt>Volume</dt><dd>50 ml</dd></div>
+          <div><dt>Mood</dt><dd>Minimal / Genderless / Urban Natural</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section journal" id="journal">
+      <div class="section-head">
+        <h2>Editorial notes.</h2>
+        <p>상세페이지와 메인 랜딩페이지를 분리해두어서, 이후 이미지 교체나 섹션 추가가 쉽도록 정리했습니다.</p>
+      </div>
+      <div class="journal-grid">
+        <article>
+          <p class="eyebrow">Material</p>
+          <h3>Neroli as a beginning.</h3>
+          <p>세 향의 시작점은 네롤리입니다. 투명하고 식물적인 첫인상 위에 각 향의 무드가 천천히 쌓입니다.</p>
+        </article>
+        <article>
+          <p class="eyebrow">Mood</p>
+          <h3>Not gloomy, only calm.</h3>
+          <p>빛은 부드럽고 배경은 따뜻하지만, 전체 인상은 흐리지 않게. NOLL의 이미지는 차분하되 선명하게 유지합니다.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer refined-footer noll-info-footer">
+    <div class="footer-link-grid">
+      <div class="footer-col">
+        <h4>About NOLL</h4>
+        <a href="#story">NOLL 소개</a>
+        <a href="#scents">디스커버리</a>
+      </div>
+      <div class="footer-col">
+        <h4>주문배송</h4>
+        <a href="order.html">배송 조회</a>
+        <a href="order.html">배송 및 반품</a>
+      </div>
+    </div>
+
+    <div class="footer-business">
+      <p>엔오엘스튜디오 대표: 홍수인 | 사업자등록번호: 217-81-60429 | 통신판매업신고번호: 2026-서울성동-0512</p>
+      <p>주소: 서울특별시 성동구 연무장길 12, NOLL Studio | 홈페이지 관련 문의: 1533-0827 | contact@noll-studio.kr</p>
+      <p>호스팅제공자: Amazon Web Services | 본 사이트는 포트폴리오용 가상 브랜드 웹사이트입니다.</p>
+    </div>
+  </footer>
+
+  <aside class="cart-panel" data-cart-panel aria-label="shopping cart">
+    <div>
+      <div class="cart-head">
+        <h3>Cart</h3>
+        <button class="cart-close" type="button" data-cart-close aria-label="장바구니 닫기">×</button>
+      </div>
+      <p class="cart-empty" data-cart-empty>아직 장바구니에 담긴 제품이 없습니다. 상세페이지에서 제품을 담을 수 있습니다.</p>
+      <div class="cart-list" data-cart-list></div>
+    </div>
+    <button class="checkout" type="button" data-go-order>Order</button>
+  </aside>
+
+  <script src="main.js"></script>
+</body>
+</html>

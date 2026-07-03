@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hong Suin · Web Designer Portfolio 2025</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- macOS 부팅 시퀀스 -->
+  <div id="bootScreen">
+    <!-- Phase 1: 검은 화면 + 애플 로고 + 로딩바 -->
+    <div class="boot-phase" id="bootPhase">
+      <div class="boot-apple">
+        <img src="assets/apple-logo.png" alt="Apple" width="8" height="10">
+      </div>
+      <div class="boot-bar-wrap">
+        <div class="boot-bar" id="bootBar"></div>
+      </div>
+    </div>
+    <!-- Phase 2: 배경 + 인사말 -->
+    <div class="welcome-phase" id="welcomePhase">
+      <div class="welcome-avatar">HS</div>
+      <p class="welcome-pre">보이지 않는 곳까지 꼼꼼한</p>
+      <h1 class="welcome-greeting">홍수인입니다.</h1>
+      <p class="welcome-role">Web Designer · Portfolio 2026</p>
+    </div>
+    <button type="button" id="bootSkip" class="boot-skip">Skip</button>
+  </div>
+
+  <main class="desk" id="desk">
+    <!-- Read Me 메모장 추가 -->
+    <section class="window notes-window" id="readmeWindow" style="width: 420px; height: 480px; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1000;">
+      <div class="titlebar" data-drag-handle>
+        <div class="traffic">
+          <button class="traffic-dot red" data-close-window="readmeWindow" aria-label="닫기"></button>
+          <span class="traffic-dot yellow"></span>
+          <span class="traffic-dot green"></span>
+        </div>
+        <div class="window-title">읽어주세요.txt</div>
+      </div>
+      <div class="notes-body">
+        <div class="notes-content" contenteditable="true">
+          안녕하세요. 크리에이티브 디자이너 홍수인입니다. <br><br>
+          브랜드의 톤을 정하는 일부터 그게 화면에서 어떻게 작동하는지 코드로 구현하는 일까지 직접 합니다.<br><br>
+          디자인 결정 하나가 다음 결정에 어떻게 이어지는지를 신경 쓰면서 작업해요.<br><br>
+          각 프로젝트에는 왜 그 결정을 했는지를 함께 적어두었습니다.<br><br>
+          상단 메뉴나 중앙의 <b>Projects</b> 폴더에서 제 포트폴리오를 확인하세요.<br><br>
+          <b>02 App UI</b> 파일의 06 Process 탭에서 피그마 시안과 AI 리디자인 과정을 함께 확인하실 수 있습니다.<br><br>
+          감사합니다.
+        </div>
+      </div>
+    </section>
+    <header class="topbar mac-menu-bar">
+      <div class="mac-menu-group mac-menu-primary" aria-label="Portfolio menu">
+        <span class="apple-mark" aria-hidden="true"><img src="assets/apple-logo-white.png" alt=""></span>
+        <span class="mac-app-name">Portfolio</span>
+        <button type="button" data-open-window="aboutWindow">About</button>
+        <button type="button" data-open-window="archiveWindow">Projects</button>
+        <button type="button" data-open-window="contactWindow">Contact</button>
+        <button type="button" class="menu-static">Edit</button>
+        <button type="button" class="menu-static">View</button>
+        <button type="button" class="menu-static">Window</button>
+        <button type="button" class="menu-static">Help</button>
+      </div>
+      <div class="mac-menu-group mac-menu-status" aria-label="System status">
+
+        <span class="mac-status-icon mac-battery" aria-hidden="true"><span></span></span>
+        <span class="mac-status-icon mac-search" aria-hidden="true"></span>
+        <span class="mac-status-icon mac-wifi" aria-hidden="true"><img src="assets/topbar-wifi.png" alt=""></span>
+        <span class="mac-status-date" id="topbarClock">Fri 11:22 AM</span>
+      </div>
+    </header>
+
+    <section class="archive-zone" aria-label="Work archive entry">
+      <button class="archive-button" type="button" id="mainArchive" aria-label="Open Projects">
+        <span class="archive-folder"><img src="assets/finder-folder-blue.png" alt=""></span>
+        <span class="archive-label"><strong>Projects</strong></span>
+      </button>
+    </section>
+
+    <section class="desktop-meta">
+      <strong>Hong Suin Portfolio Desk</strong>
+      <span>Branding / Web UI / Detail Page / Promotion / App UX</span>
+      <span>Open the archive folder to browse selected works.</span>
+    </section>
+
+    <nav class="dock portfolio-dock" aria-label="Desktop dock">
+      <button type="button" class="dock-app is-icon" data-open-window="detailAboutWindow" aria-label="Profile / About" title="Profile / About"><img src="assets/dock-profile.png" alt=""><span class="sr-only">Profile / About</span></button>
+      <button type="button" class="dock-app is-icon" data-open-window="phoneWindow" aria-label="Phone" title="Phone"><img src="assets/dock-phone.png" alt=""><span class="sr-only">Phone</span></button>
+      <button type="button" class="dock-app is-icon" data-open-window="messageWindow" aria-label="Messages" title="Messages"><img src="assets/dock-message.png" alt=""><span class="sr-only">Messages</span></button>
+      <button type="button" class="dock-app is-icon" data-open-window="photosWindow" aria-label="Photos" title="Photos"><img src="assets/dock-photos.png" alt=""><span class="sr-only">Photos</span></button>
+      <button type="button" class="dock-app is-icon" data-open-window="photosWindow" aria-label="Camera" title="Camera"><img src="assets/dock-camera.png" alt=""><span class="sr-only">Camera</span></button>
+      <button type="button" class="dock-app is-icon" data-open-window="instagramWindow" aria-label="Instagram" title="Instagram"><img src="assets/dock-instagram.png" alt=""><span class="sr-only">Instagram</span></button>
+      <button type="button" class="dock-app is-icon" data-open-window="youtubeWindow" aria-label="YouTube" title="YouTube"><img src="assets/dock-youtube.png" alt=""><span class="sr-only">YouTube</span></button>
+      <button type="button" class="dock-app is-icon" data-open-window="mailWindow" aria-label="Mail" title="Mail"><img src="assets/dock-mail.png" alt=""><span class="sr-only">Mail</span></button>
+    </nav>
+
+    <section class="window archive-window" id="archiveWindow">
+      <div class="titlebar" data-drag-handle>
+        <div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div>
+        <div class="window-title">Projects</div>
+        <button class="close-btn" type="button" data-close-window="archiveWindow">Close ×</button>
+      </div>
+      <div class="archive-body">
+        <aside class="archive-side finder-sidebar">
+          <div class="finder-sidebar-section">
+            <div class="side-heading">Favorites</div>
+            <button class="finder-side-item active" type="button"><span class="finder-side-icon desktop"></span>Desktop</button>
+            <button class="finder-side-item" type="button"><span class="finder-side-icon document"></span>Documents</button>
+            <button class="finder-side-item" type="button"><span class="finder-side-icon developer"></span>Developer</button>
+            <button class="finder-side-item" type="button"><span class="finder-side-icon download"></span>Downloads</button>
+            <button class="finder-side-item" type="button"><span class="finder-side-icon movie"></span>Movies</button>
+            <button class="finder-side-item" type="button"><span class="finder-side-icon picture"></span>Pictures</button>
+            <button class="finder-side-item" type="button"><span class="finder-side-icon application"></span>Applications</button>
+          </div>
+
+          <div class="finder-sidebar-section">
+            <div class="side-heading">Locations</div>
+            <button class="finder-side-item" type="button"><span class="finder-side-icon cloud"></span>iCloud Drive</button>
+            <button class="finder-side-item" type="button"><span class="finder-side-icon disk"></span>Portfolio Disk</button>
+          </div>
+
+          <div class="finder-sidebar-section">
+            <div class="side-heading">Tags</div>
+          </div>
+        </aside>
+        <div class="archive-main">
+          <div class="archive-toolbar"><h2>Projects</h2><span>single click open</span></div>
+          <div class="file-grid" id="fileGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="window project-window" id="projectWindow">
+      <div class="titlebar" data-drag-handle>
+        <div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div>
+        <div class="window-title" id="projectWindowName">Project</div>
+        <button class="close-btn" type="button" data-close-window="projectWindow">Close ×</button>
+      </div>
+      <div class="project-body">
+        <div class="project-visual" id="projectVisual"></div>
+        <aside class="project-info">
+          <h2 id="projectTitle">Project Title</h2>
+          <p id="projectDesc" style="display:none;">Project description.</p>
+          <div class="meta-table">
+            <div class="meta-row"><strong>유형</strong><span id="projectType">Branding</span></div>
+            <div class="meta-row"><strong>연도</strong><span id="projectYear">2026</span></div>
+            <div class="meta-row"><strong>역할</strong><span id="projectRole">Design</span></div>
+            <div class="meta-row"><strong>툴</strong><span id="projectTools">Figma</span></div>
+          </div>
+          <div class="project-actions">
+            <a class="action-btn action-link is-primary" id="liveSiteLink" href="noll-site/index.html" target="_blank" rel="noreferrer">웹사이트 열기</a>
+            <button class="action-btn is-secondary" type="button" id="viewCaseStudyBtn">프로젝트 상세</button>
+            <button class="action-btn is-ghost" type="button" data-open-window="archiveWindow">이전 화면으로 가기</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+
+    <section class="window detail-page-window" id="detailPageWindow">
+      <div class="titlebar" data-drag-handle>
+        <div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div>
+        <div class="window-title" id="detailWindowName">Detail Page</div>
+        <button class="close-btn" type="button" data-close-window="detailPageWindow">Close ×</button>
+      </div>
+      <div class="detail-page-body">
+        <div class="detail-page-caption" id="detailFullCaption">Detail Page</div>
+        <div class="detail-page-scroll">
+          <img id="detailFullImage" src="" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section class="window full-case-window" id="fullCaseWindow">
+      <div class="titlebar" data-drag-handle>
+        <div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div>
+        <div class="window-title">NOLL / Case Study</div>
+        <button class="close-btn" type="button" data-close-window="fullCaseWindow">Close ×</button>
+      </div>
+      <div class="full-case-body">
+        <aside class="case-nav">
+          <button class="case-nav-item active" data-case-section="overview">01 Overview</button>
+          <button class="case-nav-item" data-case-section="brand">02 Brand Story</button>
+          <button class="case-nav-item" data-case-section="web">03 Website Design</button>
+          <button class="case-nav-item" data-case-section="screens">04 Design Screens</button>
+          <button class="case-nav-item" data-case-section="outcome">05 Outcome</button>
+        </aside>
+        <div class="case-pages">
+          <section class="case-page active" id="case-overview">
+            <div class="case-page-hero overview-hero-card">
+              <span>01</span>
+              <h2>Overview</h2>
+              <p>NOLL은 세 가지 향을 축으로 전개한 가상 니치 향수 브랜드입니다. 브랜드가 없는 상태에서 시작해 콘셉트 정의, 비주얼 시스템 구축, 실제 동작하는 웹사이트 구현까지 혼자 진행한 포트폴리오 프로젝트입니다.</p>
+            </div>
+
+            <div class="overview-main-grid">
+              <article class="overview-product-card">
+                <figure class="overview-image-frame large"><img src="assets/overview-product-lineup.webp" alt="NOLL 01 VEIL, 02 WOOD, 03 DUSK representative product lineup"></figure>
+              </article>
+
+              <article class="project-summary-card">
+                <h3>Project Brief</h3>
+                <div class="summary-list">
+                  <div class="summary-row"><strong>작업 유형</strong><p>가상 브랜드 · 웹 디자인 · 아트디렉션</p></div>
+                  <div class="summary-row"><strong>기간</strong><p>약 3주 (개인 프로젝트)</p></div>
+                  <div class="summary-row"><strong>콘셉트</strong><p>세련됨 · 자연스러움 · 따뜻함 · 미니멀</p></div>
+                  <div class="summary-row"><strong>라인업</strong><p>01 VEIL / 02 WOOD / 03 DUSK</p></div>
+                  <div class="summary-row"><strong>도구</strong><p>Figma · HTML · CSS · JS · AI 이미지 툴</p></div>
+                  <div class="summary-row"><strong>결과물</strong><p>로고 · 제품 무드 · 웹사이트 · 상세페이지 · 카트 플로우 · 비주얼 에셋</p></div>
+                </div>
+              </article>
+            </div>
+
+            <div class="scent-overview-grid">
+              <article class="scent-overview-card">
+                <figure class="overview-image-frame small"><img src="assets/overview-veil-note.webp" alt="01 VEIL neroli air green mood image"></figure>
+                <div><h3>01 VEIL</h3><p class="scent-note">neroli / air / green</p><p>가볍고 맑은 공기의 첫인상</p></div>
+              </article>
+              <article class="scent-overview-card">
+                <figure class="overview-image-frame small"><img src="assets/overview-wood-note.webp" alt="02 WOOD neroli wood skin mood image"></figure>
+                <div><h3>02 WOOD</h3><p class="scent-note">neroli / wood / skin</p><p>피부에 밀착되는 드라이 우디</p></div>
+              </article>
+              <article class="scent-overview-card">
+                <figure class="overview-image-frame small"><img src="assets/overview-dusk-note.webp" alt="03 DUSK neroli spice amber mood image"></figure>
+                <div><h3>03 DUSK</h3><p class="scent-note">neroli / spice / amber</p><p>저녁의 온기처럼 오래 남는 잔향</p></div>
+              </article>
+            </div>
+
+            <div class="case-process-strip">
+              <div class="cps-step">
+                <span class="cps-num">01</span>
+                <strong>콘셉트 기획</strong>
+                <p>브랜드 방향 설정<br>제품 라인업 구성</p>
+              </div>
+              <div class="cps-arrow">→</div>
+              <div class="cps-step">
+                <span class="cps-num">02</span>
+                <strong>무드 보드</strong>
+                <p>레퍼런스 수집<br>AI 이미지 디렉션</p>
+              </div>
+              <div class="cps-arrow">→</div>
+              <div class="cps-step">
+                <span class="cps-num">03</span>
+                <strong>디자인 시스템</strong>
+                <p>컬러 · 서체<br>컴포넌트 설계</p>
+              </div>
+              <div class="cps-arrow">→</div>
+              <div class="cps-step">
+                <span class="cps-num">04</span>
+                <strong>웹 UI 설계</strong>
+                <p>페이지 구조<br>상세페이지 · 카트</p>
+              </div>
+              <div class="cps-arrow">→</div>
+              <div class="cps-step">
+                <span class="cps-num">05</span>
+                <strong>구현</strong>
+                <p>HTML · CSS · JS<br>실제 동작 구현</p>
+              </div>
+            </div>
+
+          </section>
+          <section class="case-page" id="case-brand">
+            <div class="case-page-hero"><span>02</span><h2>Brand Story</h2><p>Refined, Natural, Warm, Minimal. 네 가지 형용사로 정의한 NOLL의 브랜드 언어를 무드 이미지와 컬러, 텍스처로 시각화했습니다.</p></div>
+            <div class="mood-large image-mood-grid">
+              <figure><img src="assets/noll-brand-01-light-curtain.webp" alt="Sheer curtains and soft morning light"></figure>
+              <figure><img src="assets/noll-brand-02-neroli-flower.webp" alt="White blossom and green leaves"></figure>
+              <figure><img src="assets/noll-brand-03-warm-linen.webp" alt="Warm sunlit linen texture"></figure>
+              <figure><img src="assets/noll-brand-04-material-stilllife.webp" alt="Minimal stone ceramic and glass still life"></figure>
+              <figure><img src="assets/noll-brand-05-product-lineup.webp" alt="NOLL three perfume bottle lineup"></figure>
+              <figure><img src="assets/noll-brand-06-dusk-mood.webp" alt="NOLL DUSK bottle in bedroom evening light"></figure>
+            </div>
+          </section>
+          <section class="case-page" id="case-web">
+            <div class="case-page-hero web-design-hero">
+              <span>03</span>
+              <h2>Website Design</h2>
+              <p>Cormorant Garamond 서체와 웜 베이지 컬러 시스템을 기반으로 구성했습니다. 제품 이미지와 충돌하지 않으면서 브랜드 감도를 유지할 수 있는 조합을 찾는 데 가장 오래 걸렸습니다.</p>
+            </div>
+
+            <div class="website-design-board">
+              <article class="web-preview-card">
+                <h3>Website Concept Preview</h3>
+                <figure class="website-concept-full-image">
+                  <img src="assets/noll-website-concept-preview.webp" alt="NOLL website homepage concept preview">
+                </figure>
+              </article>
+
+              <aside class="web-side-stack">
+                <article class="system-card typography-card">
+                  <h3>Typography</h3>
+                  <div class="type-sample-row">
+                    <div class="type-display">Aa</div>
+                    <div>
+                      <strong>Playfair Display</strong>
+                      <span>Display / Serif</span>
+                      <p>고급스럽고 우아한 인상을 주는 디스플레이 서체</p>
+                    </div>
+                  </div>
+                  <div class="type-sample-row">
+                    <div class="type-body">Aa</div>
+                    <div>
+                      <strong>Pretendard</strong>
+                      <span>Body / Sans-serif</span>
+                      <p>가독성과 정보 전달에 최적화된 본문 서체</p>
+                    </div>
+                  </div>
+                  <div class="tone-row">
+                    <strong>Tone</strong>
+                    <p>quiet / refined / minimal / editorial</p>
+                  </div>
+                </article>
+
+                <article class="system-card palette-card">
+                  <h3>Color Palette</h3>
+                  <div class="palette-grid">
+                    <div class="palette-chip ink"><i></i><strong>Deep Ink</strong><span>#1a1916</span><small>베이스 다크</small></div>
+                    <div class="palette-chip brown"><i></i><strong>Warm Mid</strong><span>#686158</span><small>미드 브라운</small></div>
+                    <div class="palette-chip ivory"><i></i><strong>Warm Cream</strong><span>#f5f2eb</span><small>베이스 라이트</small></div>
+                    <div class="palette-chip taupe"><i></i><strong>Sand Beige</strong><span>#ece7dc</span><small>서브 배경</small></div>
+                    <div class="palette-chip leaf"><i></i><strong>Warm Accent</strong><span>#c5b49a</span><small>포인트 컬러</small></div>
+                  </div>
+                </article>
+              </aside>
+            </div>
+
+            <div class="website-bottom-board">
+              <article class="system-card product-system-card">
+                <h3>Product Card System</h3>
+                <div class="product-system-grid">
+                  <article class="product-ui-card">
+                    <div class="product-ui-copy">
+                      <span>01</span>
+                      <strong>VEIL</strong>
+                      <p>neroli / air / green<br>light / airy</p>
+                      <small>50ml<br>₩ 88,000</small>
+                    </div>
+                    <figure class="product-bottle-image veil"><img src="assets/product-01-veil.webp" alt="NOLL 01 VEIL perfume bottle"></figure>
+                  </article>
+
+                  <article class="product-ui-card">
+                    <div class="product-ui-copy">
+                      <span>02</span>
+                      <strong>WOOD</strong>
+                      <p>neroli / wood / skin<br>daily / balanced</p>
+                      <small>50ml<br>₩ 88,000</small>
+                    </div>
+                    <figure class="product-bottle-image wood"><img src="assets/product-02-wood.webp" alt="NOLL 02 WOOD perfume bottle"></figure>
+                  </article>
+
+                  <article class="product-ui-card">
+                    <div class="product-ui-copy">
+                      <span>03</span>
+                      <strong>DUSK</strong>
+                      <p>neroli / spice / amber<br>warm / deep</p>
+                      <small>50ml<br>₩ 88,000</small>
+                    </div>
+                    <figure class="product-bottle-image dusk"><img src="assets/product-03-dusk.webp" alt="NOLL 03 DUSK perfume bottle"></figure>
+                  </article>
+                </div>
+                <p class="micro-note">세 제품이 같은 레이아웃 구조를 공유하되, 병 이미지와 노트 정보만으로 각 향의 차이가 드러나도록 했습니다.</p>
+              </article>
+
+              <article class="system-card purchase-flow-card">
+                <h3>Purchase Flow</h3>
+                <div class="purchase-flow-grid">
+                  <div class="flow-step"><span>01</span><strong>HOME</strong><p>브랜드 첫인상<br>메인 메시지 전달</p></div>
+                  <span class="flow-arrow">→</span>
+                  <div class="flow-step"><span>02</span><strong>SCENTS</strong><p>향 3종 확인<br>제품 리스트 열람</p></div>
+                  <span class="flow-arrow">→</span>
+                  <div class="flow-step"><span>03</span><strong>DETAIL</strong><p>제품 상세 정보<br>구매 버튼 클릭</p></div>
+                  <span class="flow-arrow">→</span>
+                  <div class="flow-step"><span>04</span><strong>CART</strong><p>장바구니 슬라이드<br>수량 변경 / 삭제</p></div>
+                  <span class="flow-arrow">→</span>
+                  <div class="flow-step"><span>05</span><strong>ORDER</strong><p>주문서 작성<br>결제 페이지 연결</p></div>
+                </div>
+
+                <div class="key-point-box">
+                  <strong>핵심 포인트</strong>
+                  <p>카트는 페이지 이동 없이 슬라이드로 열리고, 주문서는 카트에서 바로 넘어갑니다. 단계를 줄이고 각 화면에서 해야 할 행동을 하나로 압축했습니다.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="design-direction-board">
+              <div class="design-direction-header">
+                <span class="direction-kicker">DESIGN DIRECTION</span>
+                <h3>Light or Dark — 방향을 결정하기까지</h3>
+                <p>두 가지 버전을 모두 완성한 뒤 선택했습니다. 밝은 버전은 가볍고 투명한 첫인상을 주었지만, NOLL이 담고자 했던 프리미엄·진중한 무드를 충분히 담아내지 못한다고 판단했습니다. 사이트와 상세페이지 모두 다크 버전으로 최종 확정한 이유입니다.</p>
+              </div>
+
+              <div class="direction-version-label">
+                <span class="direction-badge light">Light Version</span>
+                <p>밝고 투명한 첫 번째 방향 — 아이보리 베이스, 자연광 무드</p>
+              </div>
+              <div class="direction-screens-grid">
+                <figure class="direction-screen-card">
+                  <img src="assets/noll-light/light-01-home.png" alt="NOLL Light version home screen">
+                  <figcaption>Home</figcaption>
+                </figure>
+                <figure class="direction-screen-card">
+                  <img src="assets/noll-light/light-02-scents.png" alt="NOLL Light version scents page">
+                  <figcaption>Scents</figcaption>
+                </figure>
+                <figure class="direction-screen-card">
+                  <img src="assets/noll-light/light-03-detail.png" alt="NOLL Light version product detail">
+                  <figcaption>Detail</figcaption>
+                </figure>
+                <figure class="direction-screen-card">
+                  <img src="assets/noll-light/light-04-order.png" alt="NOLL Light version order page">
+                  <figcaption>Order</figcaption>
+                </figure>
+              </div>
+
+              <div class="direction-decision-note">
+                <span class="direction-badge dark">Dark Version → 최종 채택</span>
+                <p>조용하고 무게감 있는 프리미엄 무드를 브랜드 언어로 완성하기 위해 다크 버전을 선택했습니다. 어두운 배경이 제품의 질감과 향의 온도를 더 선명하게 드러낸다고 판단했습니다.</p>
+              </div>
+            </div>
+          </section>
+          <section class="case-page" id="case-screens">
+            <div class="case-page-hero key-screens-hero">
+              <span>04</span>
+              <h2>Design Screens</h2>
+              <p>HOME부터 주문 완료까지 이어지는 사용자 여정을 4개의 핵심 화면으로 압축했습니다. 각 화면이 어떤 역할을 하는지, 어떤 브랜드 경험을 전달하는지를 중심으로 설명합니다.</p>
+            </div>
+
+            <div class="key-screen-board">
+              <article class="key-screen-card">
+                <div class="key-screen-caption">
+                  <span>01</span>
+                  <h3>HOME</h3>
+                  <p>브랜드의 첫 인상 — 무드와 메시지를 동시에 전달</p>
+                </div>
+                <figure class="key-screen-frame">
+                  <img src="assets/key-screen-01-home.webp" alt="NOLL homepage screen">
+                </figure>
+              </article>
+
+              <article class="key-screen-card">
+                <div class="key-screen-caption">
+                  <span>02</span>
+                  <h3>SCENTS</h3>
+                  <p>세 가지 향을 나란히 볼 수 있는 컬렉션 페이지</p>
+                </div>
+                <figure class="key-screen-frame">
+                  <img src="assets/key-screen-02-scents.webp" alt="NOLL scents list screen">
+                </figure>
+              </article>
+
+              <article class="key-screen-card">
+                <div class="key-screen-caption">
+                  <span>03</span>
+                  <h3>DETAIL</h3>
+                  <p>향의 무드와 노트를 충분히 전달하고 구매로 연결</p>
+                </div>
+                <figure class="key-screen-frame">
+                  <img src="assets/key-screen-03-detail.webp" alt="NOLL product detail page screen">
+                </figure>
+              </article>
+
+              <article class="key-screen-card">
+                <div class="key-screen-caption">
+                  <span>04</span>
+                  <h3>CART</h3>
+                  <p>슬라이드 카트에서 주문서 작성까지 끊김 없는 흐름</p>
+                </div>
+                <figure class="key-screen-frame">
+                  <img src="assets/key-screen-04-cart.webp" alt="NOLL cart and order page screen">
+                </figure>
+              </article>
+            </div>
+
+            <div class="key-screens-note">
+              <strong>User Flow</strong>
+              <span>HOME → SCENTS → DETAIL → CART → ORDER</span>
+            </div>
+          </section>
+          <section class="case-page" id="case-outcome">
+            <div class="case-page-hero outcome-hero">
+              <span>05</span>
+              <h2>Outcome</h2>
+              <p>콘셉트부터 화면까지 NOLL이 하나로 이어지는 지점 — 브랜딩부터 실제 동작하는 웹사이트까지 직접 확인해볼 수 있습니다.</p>
+            </div>
+
+            <div class="outcome-board">
+              <article class="outcome-preview-card outcome-mockup-card">
+                <figure class="outcome-mockup-image">
+                  <img src="assets/outcome-noll-laptop-mockup.webp" alt="NOLL website final laptop mockup">
+                </figure>
+              </article>
+
+              <article class="outcome-summary-card">
+                <span class="outcome-kicker">FINAL NOTE</span>
+                <h3>마치며</h3>
+                <p>처음부터 끝까지 브랜드 톤을 유지하는 데 가장 많은 시간을 썼습니다. 홈에서 시작한 컬러와 타이포가 주문 완료 화면까지 그대로 이어지도록 신경 썼고, 그 일관성이 NOLL이라는 브랜드를 완성한다고 생각했습니다.</p>
+                <div class="outcome-actions">
+                  <a href="noll-site/index.html" target="_blank" rel="noreferrer">웹사이트 열기 →</a>
+                  <button type="button" data-case-section="screens">← Design Screens</button>
+                </div>
+              </article>
+            </div>
+
+            <div class="outcome-note-strip" aria-label="프로젝트 정리 정보">
+              <article class="outcome-note-item">
+                <span>Scope</span>
+                <p>브랜드 콘셉트 · 제품 라인업 · 무드 비주얼 · 웹사이트 · 상세페이지 · 카트 / 주문 흐름</p>
+              </article>
+              <article class="outcome-note-item">
+                <span>Role</span>
+                <p>브랜드 기획 · 아트디렉션 · 웹 UI 설계 · HTML / CSS / JS 구현 · AI 비주얼 디렉션</p>
+              </article>
+              <article class="outcome-note-item">
+                <span>Reflection</span>
+                <p>브랜드 하나를 처음부터 끝까지 혼자 만들어보니, 디자인 결정 하나가 다음 결정에 어떻게 영향을 주는지 연결고리가 보였습니다. 특히 컬러 하나를 정하는 게 서체, 이미지 톤, 여백 기준까지 바꾼다는 걸 직접 겪었습니다.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="window utility-pop-window" id="aboutWindow">
+      <div class="titlebar" data-drag-handle><div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div><div class="window-title">Profile / About</div><button class="close-btn" type="button" data-close-window="aboutWindow">Close ×</button></div>
+      <div class="utility-pop-body">
+        <ul class="utility-list" aria-label="Profile information">
+          <li class="utility-title-row"><strong>Profile / About</strong><em>designer profile</em></li>
+          <li class="utility-highlight"><span>기획·UI 설계·상세페이지·앱 UX 프로토타입·프론트엔드 구현까지 한 흐름으로 다룹니다. 보이는 결과물보다, 왜 그 결정을 했는지를 설명할 수 있는 작업을 지향합니다.</span></li>
+          <li class="utility-row"><span>Name</span><em>홍수인 · HONG SUIN</em></li>
+          <li class="utility-row"><span>Role</span><em>Web Designer</em></li>
+          <li class="utility-row"><span>Age</span><em>만 25세</em></li>
+          <li class="utility-row"><span>Birth</span><em>2001.01.19</em></li>
+          <li class="utility-separator"></li>
+          <li class="utility-label">Certificates</li>
+          <li class="utility-chip-row"><span>웹디자인기능사</span><span>컴퓨터그래픽스운용기능사</span><span>GTQ 1급</span><span>GTQi 1급</span><span>ITQ 한글</span><span>ITQ 한쇼 · 파워포인트</span><span>ITQ 한셀 · 엑셀</span></li>
+          <li class="utility-label">Skills</li>
+          <li class="utility-chip-row muted"><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>HTML/CSS</span><span>JavaScript</span><span>Lightroom</span><span>AI Tools</span></li>
+          <li class="utility-separator"></li>
+          <li><button class="utility-close-row" type="button" data-close-window="aboutWindow">창 닫기</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="window utility-pop-window" id="contactWindow">
+      <div class="titlebar" data-drag-handle><div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div><div class="window-title">Contact</div><button class="close-btn" type="button" data-close-window="contactWindow">Close ×</button></div>
+      <div class="utility-pop-body">
+        <ul class="utility-list" aria-label="Contact links">
+          <li class="utility-title-row"><strong>Contact</strong><em>quick access</em></li>
+          <li class="utility-highlight"><span>채용 · 협업 관련 문의를 받고 있습니다.</span></li>
+          <li><button class="utility-action-row" type="button" data-open-window="phoneWindow"><span>Phone</span><em>010-6637-4800</em></button></li>
+          <li><button class="utility-action-row" type="button" data-open-window="messageWindow"><span>Message</span><em>010-6637-4800</em></button></li>
+          <li><button class="utility-action-row" type="button" data-open-window="instagramWindow"><span>Instagram</span><em>@siuuuuuuuuuuuuuuin</em></button></li>
+          <li><button class="utility-action-row" type="button" data-open-window="mailWindow"><span>Mail</span><em>siuuuiin@gmail.com</em></button></li>
+          <li><button class="utility-action-row" type="button" data-open-window="youtubeWindow"><span>YouTube</span><em>@siuuuiin</em></button></li>
+          <li class="utility-separator"></li>
+          <li><button class="utility-close-row" type="button" data-close-window="contactWindow">창 닫기</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="window utility-pop-window mini" id="phoneWindow">
+      <div class="titlebar" data-drag-handle><div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div><div class="window-title">Phone</div></div>
+      <div class="utility-pop-body"><ul class="utility-list" aria-label="Phone menu">
+        <li class="utility-title-row"><strong>Phone</strong><em>mobile</em></li>
+        <li class="utility-highlight"><span>010-6637-4800</span></li>
+        <li class="utility-separator"></li><li><button class="utility-close-row" type="button" data-close-window="phoneWindow">창 닫기</button></li>
+      </ul></div>
+    </section>
+
+    <section class="window utility-pop-window mini" id="messageWindow">
+      <div class="titlebar" data-drag-handle><div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div><div class="window-title">Messages</div></div>
+      <div class="utility-pop-body"><ul class="utility-list" aria-label="Messages menu">
+        <li class="utility-title-row"><strong>Messages</strong><em>mobile</em></li>
+        <li class="utility-highlight"><span>010-6637-4800</span></li>
+        <li class="utility-separator"></li><li><button class="utility-close-row" type="button" data-close-window="messageWindow">창 닫기</button></li>
+      </ul></div>
+    </section>
+
+    <section class="window photos-window" id="photosWindow">
+      <div class="titlebar" data-drag-handle>
+        <div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div>
+        <div class="window-title">Photos</div>
+        <button class="close-btn" type="button" data-close-window="photosWindow">Close ×</button>
+      </div>
+      <div class="archive-body photos-body">
+        <aside class="archive-side finder-sidebar photos-sidebar">
+          <div class="finder-sidebar-section">
+            <div class="side-heading">Albums</div>
+            <button class="finder-side-item active" type="button" data-photo-filter="all"><span class="finder-side-icon picture"></span>All Photos</button>
+          </div>
+          <div class="finder-sidebar-section">
+            <div class="side-heading">Memo</div>
+            <div class="sidebar-memo-card">직접 촬영하고 보정한 사진 아카이브입니다. 빛, 질감, 구도에 대한 감각이 작업 전반의 비주얼 방향성을 잡는 데 토대가 되었습니다.</div>
+          </div>
+        </aside>
+        <div class="archive-main photo-main">
+          <div class="archive-toolbar"><h2>Photos Archive</h2></div>
+          <div class="photo-grid" id="photoGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="window photo-viewer-window" id="photoViewerWindow">
+      <div class="titlebar" data-drag-handle>
+        <div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div>
+        <div class="window-title" id="photoViewerTitle">Photo Preview</div>
+        <button class="close-btn" type="button" data-close-window="photoViewerWindow">Close ×</button>
+      </div>
+      <div class="photo-viewer-body">
+        <div class="photo-viewer-stage" id="photoViewerStage"></div>
+        <div class="photo-viewer-meta">
+          <strong id="photoViewerHeading">Photo Title</strong>
+          <p id="photoViewerDesc">사진 설명</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="window utility-pop-window mini" id="instagramWindow">
+      <div class="titlebar" data-drag-handle><div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div><div class="window-title">Instagram</div></div>
+      <div class="utility-pop-body"><ul class="utility-list" aria-label="Instagram menu">
+        <li class="utility-title-row"><strong>Instagram</strong><em>social</em></li>
+        <li class="utility-highlight"><span>@siuuuuuuuuuuuuuuin</span></li>
+        <li class="utility-separator"></li><li><button class="utility-close-row" type="button" data-close-window="instagramWindow">창 닫기</button></li>
+      </ul></div>
+    </section>
+
+    <section class="window utility-pop-window mini" id="youtubeWindow">
+      <div class="titlebar" data-drag-handle><div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div><div class="window-title">YouTube</div><button class="close-btn" type="button" data-close-window="youtubeWindow">Close ×</button></div>
+      <div class="utility-pop-body"><ul class="utility-list" aria-label="YouTube menu">
+        <li class="utility-title-row"><strong>YouTube</strong><em>channel</em></li>
+        <li class="utility-highlight"><span>@siuuuiin</span></li>
+        <li><a class="utility-link-row" href="https://www.youtube.com/@siuuuiin" target="_blank" rel="noreferrer"><span>채널 열기</span><em>Open</em></a></li>
+        <li class="utility-separator"></li><li><button class="utility-close-row" type="button" data-close-window="youtubeWindow">창 닫기</button></li>
+      </ul></div>
+    </section>
+
+    <section class="window utility-pop-window mini" id="mailWindow">
+      <div class="titlebar" data-drag-handle><div class="traffic"><span class="traffic-dot red"></span><span class="traffic-dot yellow"></span><span class="traffic-dot green"></span></div><div class="window-title">Mail</div></div>
+      <div class="utility-pop-body"><ul class="utility-list" aria-label="Mail menu">
+        <li class="utility-title-row"><strong>Mail</strong><em>email</em></li>
+        <li class="utility-highlight"><span>siuuuiin@gmail.com</span></li>
+        <li class="utility-separator"></li><li><button class="utility-close-row" type="button" data-close-window="mailWindow">창 닫기</button></li>
+      </ul></div>
+    </section>
+  </main>
+
+
+    <!-- 약속 App UI 케이스 스터디 전용 창 -->
+    <section class="window full-case-window" id="yakCaseWindow" style="width:900px;height:640px;left:50%;top:50%;transform:translate(-50%,-50%);">
+      <div class="titlebar" data-drag-handle>
+        <div class="traffic">
+          <button class="traffic-dot red" data-close-window="yakCaseWindow" aria-label="닫기"></button>
+          <span class="traffic-dot yellow"></span>
+          <span class="traffic-dot green"></span>
+        </div>
+        <div class="window-title">약속 / Case Study</div>
+        <button class="close-btn" type="button" data-close-window="yakCaseWindow">Close ×</button>
+      </div>
+      <div class="full-case-body">
+        <aside class="case-nav">
+          <button class="case-nav-item active" data-yak-section="motive">01 Motive</button>
+          <button class="case-nav-item" data-yak-section="insight">02 Insight</button>
+          <button class="case-nav-item" data-yak-section="design">03 Design</button>
+          <button class="case-nav-item" data-yak-section="screens">04 Screens</button>
+          <button class="case-nav-item" data-yak-section="reflect">05 Reflect</button>
+          <button class="case-nav-item" data-yak-section="process">06 Process</button>
+        </aside>
+        <div class="case-pages" id="yakCasePages">
+          <!-- 01 Motive -->
+          <section class="case-page active" id="yak-motive">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(240,247,243,.92),rgba(255,255,255,.86));">
+              <span>01</span>
+              <h2>Motive</h2>
+              <p>집 근처 약국 여러 곳을 다니다 보면, 같은 약인데도 약국마다 가격이 조금씩 다릅니다. 비싸게 사고 나서야 더 싼 곳이 있었다는 걸 알게 되죠.</p>
+            </div>
+
+            <div class="overview-main-grid" style="grid-template-columns:1fr 1fr;gap:14px;">
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:24px;box-shadow:0 12px 30px rgba(20,27,39,.06);">
+                <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;">이 앱이 시작된 이유</p>
+                <h3 style="font-size:20px;font-weight:700;letter-spacing:-.04em;line-height:1.45;color:#111827;margin-bottom:16px;word-break:keep-all;">A약국에서 3,500원 주고 산 타이레놀을,<br>다음에 간 B약국에서 2,800원에 팔고 있었다.</h3>
+                <p style="color:#596579;font-size:14px;line-height:1.7;word-break:keep-all;">괜히 손해 본 것 같은 그 기분. 가격을 미리 비교할 방법이 없으니 늘 갔던 곳에 그냥 가거나, 그냥 사는 게 전부였습니다. 성분이 완전히 동일한 저렴한 대체약이 있어도 이름이 낯설면 손이 안 갔고, 직접 물어보기도 어색했습니다.</p>
+              </article>
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:24px;box-shadow:0 12px 30px rgba(20,27,39,.06);">
+                <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;">또 다른 불편함</p>
+                <p style="color:#596579;font-size:14px;line-height:1.7;word-break:keep-all;margin-bottom:14px;">당장 필요해서 간 약국에 그 약 재고가 없는 경우도 있습니다. 잘 안 팔릴 것 같아 처음부터 들여놓지 않는 약들도 있고요. 헛걸음이 됩니다.</p>
+                <p style="color:#596579;font-size:14px;line-height:1.7;word-break:keep-all;">이 세 가지 — 가격 차이, 대체약 정보 부재, 재고 확인 불가 — 를 방문 전에 해결할 수 있다면 어떨까? 하는 생각에서 이 앱을 가상으로 기획했습니다.</p>
+              </article>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+              <article style="border:1px solid rgba(79,143,99,.18);border-radius:20px;background:rgba(240,247,243,.72);padding:20px;">
+                <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;">Pain Point 01</p>
+                <strong style="display:block;font-size:16px;font-weight:700;color:#1d2635;line-height:1.4;word-break:keep-all;">같은 약인데 약국마다 가격이 다르고, 가봐야 안다</strong>
+              </article>
+              <article style="border:1px solid rgba(79,143,99,.18);border-radius:20px;background:rgba(240,247,243,.72);padding:20px;">
+                <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;">Pain Point 02</p>
+                <strong style="display:block;font-size:16px;font-weight:700;color:#1d2635;line-height:1.4;word-break:keep-all;">성분 같은 대체약이 있어도 이름이 낯설면 선택받지 못한다</strong>
+              </article>
+              <article style="border:1px solid rgba(79,143,99,.18);border-radius:20px;background:rgba(240,247,243,.72);padding:20px;">
+                <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;">Pain Point 03</p>
+                <strong style="display:block;font-size:16px;font-weight:700;color:#1d2635;line-height:1.4;word-break:keep-all;">재고 여부는 직접 가거나 전화해야만 알 수 있다</strong>
+              </article>
+            </div>
+          </section>
+
+          <!-- 02 Insight -->
+          <section class="case-page" id="yak-insight">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(240,247,243,.92),rgba(255,255,255,.86));">
+              <span>02</span>
+              <h2>Insight</h2>
+              <p>어떤 앱을 만들지보다, 누가 어떤 순간에 이 앱을 열 것인지를 먼저 생각했습니다.</p>
+            </div>
+
+            <div style="display:grid;gap:14px;">
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:24px;box-shadow:0 12px 30px rgba(20,27,39,.06);">
+                <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;">사용자를 상상하다</p>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+                  <div style="padding:16px;border-radius:16px;background:#f8faf9;border:1px solid rgba(124,133,148,.10);">
+                    <strong style="display:block;font-size:14px;font-weight:700;color:#1d2635;margin-bottom:8px;">직장인 A</strong>
+                    <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">퇴근 후 약을 사러 가는데, 근처 약국에 내가 원하는 약이 있는지 미리 확인하고 싶다.</p>
+                  </div>
+                  <div style="padding:16px;border-radius:16px;background:#f8faf9;border:1px solid rgba(124,133,148,.10);">
+                    <strong style="display:block;font-size:14px;font-weight:700;color:#1d2635;margin-bottom:8px;">보호자 B</strong>
+                    <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">아이 처방전을 받았는데 특정 약이 흔하지 않다. 어느 약국에 있는지 빠르게 찾고 싶다.</p>
+                  </div>
+                  <div style="padding:16px;border-radius:16px;background:#f8faf9;border:1px solid rgba(124,133,148,.10);">
+                    <strong style="display:block;font-size:14px;font-weight:700;color:#1d2635;margin-bottom:8px;">만성질환자 C</strong>
+                    <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">매달 같은 약을 사야 하는데, 단골 약국에 미리 예약해두고 방문하고 싶다.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:24px;box-shadow:0 12px 30px rgba(20,27,39,.06);">
+                <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;">설계 방향 도출</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+                  <div>
+                    <strong style="display:block;font-size:15px;font-weight:700;color:#1d2635;margin-bottom:10px;">하지 않을 것</strong>
+                    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;">
+                      <li style="color:#596579;font-size:13px;line-height:1.55;padding-left:16px;position:relative;word-break:keep-all;"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:#d1d5db;display:block;"></span>처방전 전체 관리 (범위 초과)</li>
+                      <li style="color:#596579;font-size:13px;line-height:1.55;padding-left:16px;position:relative;word-break:keep-all;"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:#d1d5db;display:block;"></span>배달/배송 기능 (핵심 아님)</li>
+                      <li style="color:#596579;font-size:13px;line-height:1.55;padding-left:16px;position:relative;word-break:keep-all;"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:#d1d5db;display:block;"></span>의약 정보 백과 (전문 앱 영역)</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <strong style="display:block;font-size:15px;font-weight:700;color:#1d2635;margin-bottom:10px;">집중할 것</strong>
+                    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;">
+                      <li style="color:#2f6a45;font-size:13px;line-height:1.55;padding-left:16px;position:relative;word-break:keep-all;"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:#4f8f63;display:block;"></span>검색 → 약국 비교 → 예약 단일 플로우</li>
+                      <li style="color:#2f6a45;font-size:13px;line-height:1.55;padding-left:16px;position:relative;word-break:keep-all;"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:#4f8f63;display:block;"></span>위치 기반 실시간 정보 노출</li>
+                      <li style="color:#2f6a45;font-size:13px;line-height:1.55;padding-left:16px;position:relative;word-break:keep-all;"><span style="position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:#4f8f63;display:block;"></span>불안 없이 예약할 수 있는 신뢰 UI</li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 03 Design -->
+          <section class="case-page" id="yak-design">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(240,247,243,.92),rgba(255,255,255,.86));">
+              <span>03</span>
+              <h2>Design</h2>
+              <p>생각을 화면으로 옮기는 과정 — 와이어프레임부터 UI 구조 결정까지.</p>
+            </div>
+
+            <div style="display:grid;gap:14px;">
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:24px;box-shadow:0 12px 30px rgba(20,27,39,.06);">
+                <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;">핵심 플로우 설계</p>
+                <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:center;">
+                  <div style="text-align:center;padding:14px 10px;border:1px solid rgba(79,143,99,.18);border-radius:16px;background:#f0f7f3;">
+                    <strong style="display:block;font-size:13px;font-weight:700;color:#1d2635;margin-bottom:4px;">Search</strong>
+                    <p style="color:#596579;font-size:11px;line-height:1.45;word-break:keep-all;">약 이름 또는 증상 키워드 입력</p>
+                  </div>
+                  <div style="text-align:center;color:#9ca3af;font-size:18px;">→</div>
+                  <div style="text-align:center;padding:14px 10px;border:1px solid rgba(79,143,99,.18);border-radius:16px;background:#f0f7f3;">
+                    <strong style="display:block;font-size:13px;font-weight:700;color:#1d2635;margin-bottom:4px;">Compare</strong>
+                    <p style="color:#596579;font-size:11px;line-height:1.45;word-break:keep-all;">약국 목록 거리·재고 비교</p>
+                  </div>
+                  <div style="text-align:center;color:#9ca3af;font-size:18px;">→</div>
+                  <div style="text-align:center;padding:14px 10px;border:1px solid rgba(79,143,99,.18);border-radius:16px;background:#f0f7f3;">
+                    <strong style="display:block;font-size:13px;font-weight:700;color:#1d2635;margin-bottom:4px;">Reserve</strong>
+                    <p style="color:#596579;font-size:11px;line-height:1.45;word-break:keep-all;">픽업 예약 3단계 접수</p>
+                  </div>
+                </div>
+              </article>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:24px;box-shadow:0 12px 30px rgba(20,27,39,.06);">
+                  <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;">UI 컬러 & 톤</p>
+                  <div style="display:flex;gap:10px;margin-bottom:14px;">
+                    <div style="flex:1;aspect-ratio:1;border-radius:14px;background:#006b57;"></div>
+                    <div style="flex:1;aspect-ratio:1;border-radius:14px;background:#4f8f63;"></div>
+                    <div style="flex:1;aspect-ratio:1;border-radius:14px;background:#dff2ea;"></div>
+                    <div style="flex:1;aspect-ratio:1;border-radius:14px;background:#ffffff;border:1px solid rgba(124,133,148,.2);"></div>
+                  </div>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">신뢰감과 안정감을 주는 그린 계열을 메인 컬러로. 의료 앱 특성상 과도한 자극 없이 정보가 잘 읽히는 것을 우선으로 했습니다.</p>
+                </article>
+                <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:24px;box-shadow:0 12px 30px rgba(20,27,39,.06);">
+                  <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;">피그마 작업 과정</p>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;margin-bottom:12px;">화면 구조는 먼저 와이어프레임으로 정보 위계를 잡은 뒤, 컴포넌트 단위로 분리해 확장성을 고려했습니다.</p>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">검색창·리스트 카드·예약 스텝 UI는 실제 앱처럼 동작하는 느낌을 주기 위해 상태별(default / active / filled)로 반복 테스트했습니다.</p>
+                </article>
+              </div>
+
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:24px;box-shadow:0 12px 30px rgba(20,27,39,.06);">
+                <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;">고민했던 UX 결정들</p>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+                  <div style="padding:16px;border-radius:16px;background:#f8faf9;border:1px solid rgba(124,133,148,.10);">
+                    <strong style="display:block;font-size:13px;font-weight:700;color:#1d2635;margin-bottom:8px;word-break:keep-all;">검색 결과 정렬 기준</strong>
+                    <p style="color:#596579;font-size:12px;line-height:1.6;word-break:keep-all;">"기본순"이 무엇인지 사용자가 바로 이해할 수 있도록 거리 기반을 디폴트로, 필터 변경 시 즉시 리스트가 재정렬되도록 설계.</p>
+                  </div>
+                  <div style="padding:16px;border-radius:16px;background:#f8faf9;border:1px solid rgba(124,133,148,.10);">
+                    <strong style="display:block;font-size:13px;font-weight:700;color:#1d2635;margin-bottom:8px;word-break:keep-all;">예약 단계 분리</strong>
+                    <p style="color:#596579;font-size:12px;line-height:1.6;word-break:keep-all;">긴 폼을 한 번에 보여주면 포기율이 높아진다. 약품 확인 → 동의 → 결제 → 시간 선택 순서로 나눠 각 단계의 인지 부하를 줄였다.</p>
+                  </div>
+                  <div style="padding:16px;border-radius:16px;background:#f8faf9;border:1px solid rgba(124,133,148,.10);">
+                    <strong style="display:block;font-size:13px;font-weight:700;color:#1d2635;margin-bottom:8px;word-break:keep-all;">위치 권한 요청 타이밍</strong>
+                    <p style="color:#596579;font-size:12px;line-height:1.6;word-break:keep-all;">앱 첫 실행이 아닌 "주변 약국 찾기"를 실제로 원하는 시점에 위치 권한을 요청하는 게 자연스럽다는 판단으로 설계.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 04 Screens -->
+          <section class="case-page" id="yak-screens">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(240,247,243,.92),rgba(255,255,255,.86));">
+              <span>04</span>
+              <h2>Screens</h2>
+              <p>기획 의도가 반영된 화면 흐름입니다. 문제 정의부터 화면 구성까지 한 흐름으로 확인하세요.</p>
+            </div>
+
+            <div class="yak-problem-grid">
+              <article><span>Problem</span><strong>같은 약인데 약국마다 가격이 다르고, 재고 여부도 대체약 정보도 가봐야 안다</strong></article>
+              <article><span>Goal</span><strong>방문 전에 가격·재고·대체약을 비교해 가장 합리적인 선택을 할 수 있게 한다</strong></article>
+              <article><span>Outcome</span><strong>약 검색부터 약국 비교, 대체약 확인, 픽업 예약까지 이어지는 앱 플로우 구현</strong></article>
+            </div>
+
+            <div class="yak-section-head" style="padding:0 0 4px;">
+              <span>Key Journey</span>
+              <h4>핵심 기능 흐름별로 묶은 화면 구성</h4>
+            </div>
+            <div id="yakJourneyList" class="yak-journey-list"></div>
+
+            <div class="yak-section-head" style="padding:16px 0 4px;">
+              <span>All Screens</span>
+              <h4>전체 11개 화면</h4>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;" id="yakScreenGrid"></div>
+          </section>
+
+          <!-- 05 Reflect -->
+          <section class="case-page" id="yak-reflect">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(240,247,243,.92),rgba(255,255,255,.86));">
+              <span>05</span>
+              <h2>Reflect</h2>
+              <p>이 프로젝트를 통해 무엇을 배웠고, 다음에 무엇을 더 하고 싶은지.</p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:28px;box-shadow:0 12px 30px rgba(20,27,39,.06);">
+                <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;">이 프로젝트에서 얻은 것</p>
+                <ul style="list-style:none;padding:0;margin:0;display:grid;gap:14px;">
+                  <li style="color:#344256;font-size:14px;line-height:1.6;padding-left:20px;position:relative;word-break:keep-all;"><span style="position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#4f8f63;display:block;"></span><strong style="color:#1d2635;">서비스 기획과 UI의 연결.</strong> 어떤 화면을 만들지보다 왜 이 화면이 필요한지를 먼저 생각하는 습관이 생겼습니다.</li>
+                  <li style="color:#344256;font-size:14px;line-height:1.6;padding-left:20px;position:relative;word-break:keep-all;"><span style="position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#4f8f63;display:block;"></span><strong style="color:#1d2635;">컴포넌트 기반 설계.</strong> 11개 화면을 일관되게 유지하려면 처음부터 컴포넌트를 정의해야 한다는 것을 몸으로 배웠습니다.</li>
+                  <li style="color:#344256;font-size:14px;line-height:1.6;padding-left:20px;position:relative;word-break:keep-all;"><span style="position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#4f8f63;display:block;"></span><strong style="color:#1d2635;">기획이 구체적이면 방향이 흔들리지 않는다.</strong> 직접 겪은 불편함에서 출발한 기획이라, 어떤 기능이 필요하고 어떤 기능이 필요 없는지 판단이 명확했습니다. 타이레놀을 비싸게 사고 나서 더 싸게 파는 약국을 발견했을 때의 그 기분이, 이 앱을 기획하는 내내 기준이 됐습니다.</li>
+                </ul>
+              </article>
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:28px;box-shadow:0 12px 30px rgba(20,27,39,.06);">
+                <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;">다음에 더 하고 싶은 것</p>
+                <ul style="list-style:none;padding:0;margin:0;display:grid;gap:14px;">
+                  <li style="color:#344256;font-size:14px;line-height:1.6;padding-left:20px;position:relative;word-break:keep-all;"><span style="position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#c8d2df;display:block;"></span>실제 사용자 테스트: 내가 당연하다고 생각한 UX가 실제로도 자연스러운지 검증하고 싶습니다.</li>
+                  <li style="color:#344256;font-size:14px;line-height:1.6;padding-left:20px;position:relative;word-break:keep-all;"><span style="position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#c8d2df;display:block;"></span>접근성 고려: 고령층 사용자가 많은 의료 앱 특성상 폰트 크기·터치 영역·색상 대비를 더 꼼꼼히 챙겼어야 했습니다.</li>
+                  <li style="color:#344256;font-size:14px;line-height:1.6;padding-left:20px;position:relative;word-break:keep-all;"><span style="position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#c8d2df;display:block;"></span>약국 사이드 화면: 사용자 뿐만 아니라 약국이 예약을 수락·관리하는 어드민 화면도 설계해보고 싶습니다.</li>
+                </ul>
+              </article>
+            </div>
+
+            <div style="border:1px solid rgba(79,143,99,.18);border-radius:22px;background:rgba(240,247,243,.72);padding:22px 26px;display:flex;align-items:center;gap:20px;">
+              <div>
+                <p style="color:#4f8f63;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">FINAL NOTE</p>
+                <p style="color:#2f5a3d;font-size:14px;line-height:1.7;word-break:keep-all;margin:0;">약속은 아직 가상의 프로토타입이지만, 이 프로젝트를 통해 "사람들이 실제로 겪는 불편함"에서 출발한 디자인이 얼마나 설득력 있는지를 배웠습니다. 다음 프로젝트에서는 이 태도를 더 날카롭게 갈고 싶습니다.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 06 Process -->
+          <section class="case-page" id="yak-process">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(240,247,243,.92),rgba(255,255,255,.86));">
+              <span>06</span>
+              <h2>Process</h2>
+              <p>약속 앱을 만들어가는 과정에서 탐색한 두 가지 시안입니다. 피그마로 직접 설계한 초안과 이를 AI 툴로 리디자인한 결과물을 함께 보여드립니다.</p>
+            </div>
+            <div id="yakProcessGroups"></div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="window full-case-window" id="teddyCaseWindow" style="width:900px;height:640px;left:50%;top:50%;transform:translate(-50%,-50%);">
+      <div class="titlebar" data-drag-handle>
+        <div class="traffic">
+          <button class="traffic-dot red" data-close-window="teddyCaseWindow" aria-label="닫기"></button>
+          <span class="traffic-dot yellow"></span>
+          <span class="traffic-dot green"></span>
+        </div>
+        <div class="window-title">Teddy Bear / Case Study</div>
+        <button class="close-btn" type="button" data-close-window="teddyCaseWindow">Close ×</button>
+      </div>
+      <div class="full-case-body">
+        <aside class="case-nav">
+          <button class="case-nav-item active" data-teddy-section="overview">01 Overview</button>
+          <button class="case-nav-item" data-teddy-section="before">02 Before 분석</button>
+          <button class="case-nav-item" data-teddy-section="after">03 After 결과</button>
+          <button class="case-nav-item" data-teddy-section="full">04 Full Page</button>
+        </aside>
+        <div class="case-pages" id="teddyCasePages">
+
+          <!-- 01 Overview -->
+          <section class="case-page active" id="teddy-overview">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(234,242,251,.92),rgba(255,255,255,.86));">
+              <span>01</span>
+              <h2>Overview</h2>
+              <p>프로야구 선수 굿즈 상세페이지를 리뉴얼한 실무 프로젝트입니다. 기존 페이지의 정보 흐름과 비주얼 톤을 재정비해, 팬 굿즈의 매력과 구매 포인트가 더 직관적으로 전달되도록 구성했습니다.</p>
+            </div>
+
+            <div class="overview-main-grid">
+              <article class="project-summary-card">
+                <h3>Project Brief</h3>
+                <div class="summary-list">
+                  <div class="summary-row"><strong>작업 유형</strong><p>E-Commerce Detail Renewal</p></div>
+                  <div class="summary-row"><strong>연도</strong><p>2025</p></div>
+                  <div class="summary-row"><strong>역할</strong><p>상세페이지 리뉴얼 기획 · 정보 구조화 · 커머스 레이아웃</p></div>
+                  <div class="summary-row"><strong>도구</strong><p>Photoshop · Illustrator · Figma · AI 이미지 툴</p></div>
+                  <div class="summary-row"><strong>작업 방식</strong><p>100% 단독 작업 (실무 프로젝트)</p></div>
+                </div>
+              </article>
+
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:24px;box-shadow:0 12px 30px rgba(20,27,39,.06);">
+                <p style="color:#7da7d9;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;">왜 리뉴얼이 필요했나</p>
+                <p style="color:#596579;font-size:14px;line-height:1.7;word-break:keep-all;">기존 상세페이지는 텍스트 정보가 촘촘하게 나열되어 있어 핵심 구매 포인트가 잘 읽히지 않았습니다. 프로야구 팬층이 젊어지는 소비 흐름을 고려했을 때, 톤앤매너와 정보 구조 모두 다시 정리할 필요가 있었습니다.</p>
+              </article>
+            </div>
+
+            <div class="case-process-strip">
+              <div class="cps-step">
+                <span class="cps-num">01</span>
+                <strong>기존 페이지 분석</strong>
+                <p>문제점 도출<br>정보 우선순위 파악</p>
+              </div>
+              <div class="cps-arrow">→</div>
+              <div class="cps-step">
+                <span class="cps-num">02</span>
+                <strong>정보구조 재설계</strong>
+                <p>섹션 우선순위<br>구매 포인트 재배치</p>
+              </div>
+              <div class="cps-arrow">→</div>
+              <div class="cps-step">
+                <span class="cps-num">03</span>
+                <strong>비주얼 톤 재정리</strong>
+                <p>트렌디한 무드<br>타이포·레이아웃</p>
+              </div>
+              <div class="cps-arrow">→</div>
+              <div class="cps-step">
+                <span class="cps-num">04</span>
+                <strong>Before / After 검증</strong>
+                <p>기존 대비 개선점<br>직관적으로 비교</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 02 Before 분석 -->
+          <section class="case-page" id="teddy-before">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(240,240,238,.92),rgba(255,255,255,.86));">
+              <span>02</span>
+              <h2>Before 분석</h2>
+              <p>리뉴얼 전 상세페이지에서 발견한 세 가지 문제점입니다. (※ 아래 캡션은 실제 작업 시 정리한 작업 포인트를 바탕으로 요약한 내용입니다 — 표현이 다르다면 말씀해주세요.)</p>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/before-detail/before-01.png" alt="리뉴얼 전 상세페이지 캡처 1" style="width:100%;display:block;height:auto;filter:saturate(.85);opacity:.9;"></div>
+                <div style="padding:16px;">
+                  <p style="color:#888;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Issue 01</p>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">텍스트 정보가 촘촘하게 나열되어 있어, 핵심 메시지보다 부가 설명이 먼저 눈에 들어옵니다.</p>
+                </div>
+              </article>
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/before-detail/before-02.png" alt="리뉴얼 전 상세페이지 캡처 2" style="width:100%;display:block;height:auto;filter:saturate(.85);opacity:.9;"></div>
+                <div style="padding:16px;">
+                  <p style="color:#888;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Issue 02</p>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">섹션 간 우선순위가 명확하지 않아, 정보를 순서대로 다 읽어야만 흐름이 파악됩니다.</p>
+                </div>
+              </article>
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/before-detail/before-03.png" alt="리뉴얼 전 상세페이지 캡처 3" style="width:100%;display:block;height:auto;filter:saturate(.85);opacity:.9;"></div>
+                <div style="padding:16px;">
+                  <p style="color:#888;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Issue 03</p>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">선수 메시지·기부 스토리·QR 콘텐츠가 개별적으로 흩어져 있어 하나의 경험으로 이어지지 않습니다.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 03 After 결과 -->
+          <section class="case-page" id="teddy-after">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(234,242,251,.92),rgba(255,255,255,.86));">
+              <span>03</span>
+              <h2>After 결과</h2>
+              <p>같은 세 가지 지점을 어떻게 다시 정리했는지 보여드립니다.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+              <article style="border:1px solid rgba(125,167,217,.22);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/after-detail/after-01.png" alt="리뉴얼 후 상세페이지 캡처 1" style="width:100%;display:block;height:auto;"></div>
+                <div style="padding:16px;">
+                  <p style="color:#4a7ab0;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Result 01</p>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">핵심 메시지와 비주얼을 중심에 배치해, 스크롤 초반부터 임팩트가 느껴지도록 재구성했습니다.</p>
+                </div>
+              </article>
+              <article style="border:1px solid rgba(125,167,217,.22);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/after-detail/after-02.png" alt="리뉴얼 후 상세페이지 캡처 2" style="width:100%;display:block;height:auto;"></div>
+                <div style="padding:16px;">
+                  <p style="color:#4a7ab0;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Result 02</p>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">섹션 우선순위를 재구성해 구매 포인트가 먼저 읽히고, 부가 정보는 뒤로 배치했습니다.</p>
+                </div>
+              </article>
+              <article style="border:1px solid rgba(125,167,217,.22);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/after-detail/after-03.png" alt="리뉴얼 후 상세페이지 캡처 3" style="width:100%;display:block;height:auto;"></div>
+                <div style="padding:16px;">
+                  <p style="color:#4a7ab0;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Result 03</p>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">선수 메시지 → 기부 스토리 → QR 연동까지, 굿즈 경험이 하나의 흐름으로 이어지도록 정리했습니다.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 04 Full Page -->
+          <section class="case-page" id="teddy-full">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(234,242,251,.92),rgba(255,255,255,.86));">
+              <span>04</span>
+              <h2>Full Page</h2>
+              <p>리뉴얼이 완료된 상세페이지 전체를 확인할 수 있습니다.</p>
+            </div>
+            <button class="detail-preview-frame full-width-preview" id="teddyFullPageBtn" type="button" aria-label="Teddy Bear 상세페이지 전체 보기">
+              <img src="assets/teddy-detail-after-full.png" alt="Teddy Bear renewal full detail page">
+            </button>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="window full-case-window" id="neroliaCaseWindow" style="width:900px;height:640px;left:50%;top:50%;transform:translate(-50%,-50%);">
+      <div class="titlebar" data-drag-handle>
+        <div class="traffic">
+          <button class="traffic-dot red" data-close-window="neroliaCaseWindow" aria-label="닫기"></button>
+          <span class="traffic-dot yellow"></span>
+          <span class="traffic-dot green"></span>
+        </div>
+        <div class="window-title">NÉROLIA / Case Study</div>
+        <button class="close-btn" type="button" data-close-window="neroliaCaseWindow">Close ×</button>
+      </div>
+      <div class="full-case-body">
+        <aside class="case-nav">
+          <button class="case-nav-item active" data-nerolia-section="overview">01 Overview</button>
+          <button class="case-nav-item" data-nerolia-section="process">02 Process</button>
+          <button class="case-nav-item" data-nerolia-section="full">03 Full Page</button>
+        </aside>
+        <div class="case-pages" id="neroliaCasePages">
+
+          <!-- 01 Overview -->
+          <section class="case-page active" id="nerolia-overview">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(255,244,207,.92),rgba(255,255,255,.86));">
+              <span>01</span>
+              <h2>Overview</h2>
+              <p>존재하지 않는 고체형 퍼퓸 탈취제 브랜드 NÉROLIA를 처음부터 만든 프로젝트입니다. 브랜드명, 콘셉트, 카피, 제품 비주얼까지 아무것도 없는 상태에서 시작해 실제 커머스에 올려도 될 완성도의 상세페이지로 마무리했습니다.</p>
+            </div>
+
+            <div class="overview-main-grid">
+              <article class="project-summary-card">
+                <h3>Project Brief</h3>
+                <div class="summary-list">
+                  <div class="summary-row"><strong>작업 유형</strong><p>Concept Detail Page</p></div>
+                  <div class="summary-row"><strong>연도</strong><p>2025</p></div>
+                  <div class="summary-row"><strong>역할</strong><p>기획 · AI 이미지 디렉션 · 상세페이지 디자인 · 카피라이팅</p></div>
+                  <div class="summary-row"><strong>도구</strong><p>ChatGPT · ImageFX · Photoshop · Lightroom · Figma</p></div>
+                  <div class="summary-row"><strong>작업 방식</strong><p>100% 단독 작업 · AI 협업</p></div>
+                </div>
+              </article>
+
+              <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:24px;box-shadow:0 12px 30px rgba(20,27,39,.06);">
+                <p style="color:#c99a3a;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;">어떻게 시작했나</p>
+                <p style="color:#596579;font-size:14px;line-height:1.7;word-break:keep-all;">"향으로 기억되는 공간"이라는 한 줄의 콘셉트에서 출발해, 브랜드명과 톤앤매너, 제품 비주얼을 ChatGPT · ImageFX와 함께 만들어갔습니다. 원하는 결과가 나올 때까지 프롬프트를 계속 수정하는 시행착오를 거쳤고, 그 과정은 02 Process 탭에서 확인하실 수 있습니다.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- 02 Process -->
+          <section class="case-page" id="nerolia-process">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(240,240,238,.92),rgba(255,255,255,.86));">
+              <span>02</span>
+              <h2>Process</h2>
+              <p>원하는 결과물이 나올 때까지 GPT · ImageFX 프롬프트를 계속 수정하며 반복했습니다. (※ 이때 나눈 대화 자체는 남아있지 않아, 결과 이미지를 기준으로 정리했습니다.)</p>
+            </div>
+
+            <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:24px;box-shadow:0 12px 30px rgba(20,27,39,.06);margin-bottom:20px;">
+              <p style="color:#c99a3a;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;">탈락된 시안</p>
+              <p style="color:#596579;font-size:14px;line-height:1.7;word-break:keep-all;">AI 이미지 생성 특성상 텍스트가 그대로 나오지 않고 깨지거나, 브랜드명이 매번 다르게 나오는 경우가 많았습니다. 아래는 그런 이유로 쓰지 못한 시안들입니다.</p>
+            </article>
+
+            <div style="display:flex;gap:14px;align-items:flex-start;">
+              <article style="flex:0 0 34%;border:1px solid rgba(124,133,148,.14);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/nerolia-process/reject-01-fullpage-broken.webp" alt="탈락 시안 1" style="width:100%;display:block;height:auto;filter:saturate(.85);opacity:.9;"></div>
+                <div style="padding:16px;">
+                  <p style="color:#888;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Reject 01</p>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">전체 페이지 구성 시안 — 브랜드명이 "NERDLIA"로 나왔고, 국문 카피 일부가 읽을 수 없는 문자열로 깨졌습니다.</p>
+                </div>
+              </article>
+              <div style="flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;">
+                <article style="border:1px solid rgba(124,133,148,.14);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                  <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/nerolia-process/reject-02-bottle-concept.webp" alt="탈락 시안 2" style="width:100%;display:block;height:auto;filter:saturate(.85);opacity:.9;"></div>
+                  <div style="padding:16px;">
+                    <p style="color:#888;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Reject 02</p>
+                    <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">제품 형태를 펌프 보틀로도 탐색했던 시안 — 라벨 텍스트가 전부 깨져서 사용하지 못했습니다.</p>
+                  </div>
+                </article>
+                <article style="border:1px solid rgba(124,133,148,.14);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                  <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/nerolia-process/reject-03-notes-broken.webp" alt="탈락 시안 3" style="width:100%;display:block;height:auto;filter:saturate(.85);opacity:.9;"></div>
+                  <div style="padding:16px;">
+                    <p style="color:#888;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Reject 03</p>
+                    <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">향 노트 인포그래픽 시안 — 노트 설명 문구가 전부 의미 없는 문자열로 나왔습니다.</p>
+                  </div>
+                </article>
+                <article style="border:1px solid rgba(124,133,148,.14);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                  <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/nerolia-process/reject-05-brandname-typo.webp" alt="탈락 시안 4" style="width:100%;display:block;height:auto;filter:saturate(.85);opacity:.9;"></div>
+                  <div style="padding:16px;">
+                    <p style="color:#888;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Reject 04</p>
+                    <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">제품컷은 거의 완성 단계였지만 브랜드명이 "NÄROLIA"로, 하단 문구가 알 수 없는 문자열로 나왔습니다.</p>
+                  </div>
+                </article>
+                <article style="border:1px solid rgba(124,133,148,.14);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                  <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/nerolia-process/reject-06-label-typo.webp" alt="탈락 시안 5" style="width:100%;display:block;height:auto;filter:saturate(.85);opacity:.9;"></div>
+                  <div style="padding:16px;">
+                    <p style="color:#888;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Reject 05</p>
+                    <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">라벨 문구가 "SOLID DECOORIZER", 하단 텍스트가 "END LAPT"로 깨져 사용할 수 없었습니다.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <article style="border:1px solid rgba(124,133,148,.14);border-radius:22px;background:#fff;padding:24px;box-shadow:0 12px 30px rgba(20,27,39,.06);margin:28px 0 20px;">
+              <p style="color:#4a7ab0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;">최종 방향으로 좁혀진 것들</p>
+              <p style="color:#596579;font-size:14px;line-height:1.7;word-break:keep-all;">텍스트가 깨지지 않고 브랜드 톤에 맞는 이미지들을 추려 실제 상세페이지 구성 요소로 사용했습니다.</p>
+            </article>
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+              <article style="border:1px solid rgba(125,167,217,.22);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/nerolia-process/final-01-fragrance-note.webp" alt="최종 채택 1" style="width:100%;display:block;height:auto;"></div>
+                <div style="padding:16px;">
+                  <p style="color:#4a7ab0;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Final 01</p>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">텍스트가 정확하게 나온 향 노트 다이어그램 — 실제 상세페이지에 이 스타일을 반영했습니다.</p>
+                </div>
+              </article>
+              <article style="border:1px solid rgba(125,167,217,.22);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/nerolia-process/final-02-duration-chart.webp" alt="최종 채택 2" style="width:100%;display:block;height:auto;"></div>
+                <div style="padding:16px;">
+                  <p style="color:#4a7ab0;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Final 02</p>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">지속시간 비교 데이터가 정확하게 나온 차트 — 실제 상세페이지 지속시간 섹션의 바탕이 됐습니다.</p>
+                </div>
+              </article>
+              <article style="border:1px solid rgba(125,167,217,.22);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(20,27,39,.05);">
+                <div style="border-bottom:1px solid rgba(124,133,148,.12);"><img src="assets/nerolia-process/final-03-lifestyle.webp" alt="최종 채택 3" style="width:100%;display:block;height:auto;"></div>
+                <div style="padding:16px;">
+                  <p style="color:#4a7ab0;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">Final 03</p>
+                  <p style="color:#596579;font-size:13px;line-height:1.6;word-break:keep-all;">브랜드명과 라벨 텍스트가 깨지지 않은 라이프스타일 컷 — 최종 톤앤매너를 정하는 데 참고했습니다.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 03 Full Page -->
+          <section class="case-page" id="nerolia-full">
+            <div class="case-page-hero" style="background:linear-gradient(135deg,rgba(255,244,207,.92),rgba(255,255,255,.86));">
+              <span>03</span>
+              <h2>Full Page</h2>
+              <p>완성된 상세페이지 전체를 확인할 수 있습니다.</p>
+            </div>
+            <button class="detail-preview-frame full-width-preview" id="neroliaFullPageBtn" type="button" aria-label="NÉROLIA 상세페이지 전체 보기">
+              <img src="assets/nerolia-detail-preview-top.webp" alt="NÉROLIA detail page preview">
+            </button>
+          </section>
+
+        </div>
+      </div>
+    </section>
+  <!-- ===== 모바일 포트폴리오 ===== -->
+  <div id="mobilePortfolio" class="m-wrap">
+
+    <nav class="m-nav">
+      <span class="m-logo">Hong Suin</span>
+      <a class="m-nav-contact" href="mailto:siuuuiin@gmail.com">Contact</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="m-hero">
+      <div class="m-hero-content">
+        <div class="m-hero-avatar">HS</div>
+        <h1 class="m-name">홍수인</h1>
+        <p class="m-role">Web Designer</p>
+        <p class="m-tagline">브랜드 톤 설계부터 프론트엔드 구현까지 직접 합니다.<br>브랜딩 · 웹 UI · 앱 UX · AI 협업</p>
+      </div>
+      <div class="m-scroll-hint">
+        <span>scroll</span>
+        <div class="m-scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Works -->
+    <section class="m-section">
+      <div class="m-section-head">
+        <span class="m-section-no">01</span>
+        <h2 class="m-section-title">Works</h2>
+      </div>
+      <div id="mProjectList" class="m-project-list"></div>
+    </section>
+
+    <!-- About -->
+    <section class="m-section m-about-wrap">
+      <div class="m-section-head">
+        <span class="m-section-no">02</span>
+        <h2 class="m-section-title">About</h2>
+      </div>
+      <div class="m-about-inner">
+        <p class="m-about-quote">"보이지 않는 곳까지<br>꼼꼼해야 진짜 디자인입니다."</p>
+        <div class="m-about-info">
+          <div class="m-about-row"><span>Name</span><em>홍수인 Hong Suin</em></div>
+          <div class="m-about-row"><span>Role</span><em>Web Designer</em></div>
+          <div class="m-about-row"><span>Contact</span><em>010-6637-4800</em></div>
+          <div class="m-about-row"><span>Email</span><em>siuuuiin@gmail.com</em></div>
+        </div>
+        <div class="m-skills">
+          <span>Figma</span><span>Photoshop</span><span>Illustrator</span>
+          <span>HTML · CSS · JS</span><span>AI Tools</span><span>Lightroom</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="m-section">
+      <div class="m-section-head">
+        <span class="m-section-no">03</span>
+        <h2 class="m-section-title">Contact</h2>
+      </div>
+      <div class="m-contact-wrap">
+        <a class="m-contact-row" href="tel:01066374800"><span>Phone</span><em>010-6637-4800</em></a>
+        <a class="m-contact-row" href="mailto:siuuuiin@gmail.com"><span>Email</span><em>siuuuiin@gmail.com</em></a>
+        <a class="m-contact-row" href="https://instagram.com/siuuuuuuuuuuuuuuin" target="_blank" rel="noreferrer"><span>Instagram</span><em>@siuuuuuuuuuuuuuuin</em></a>
+        <a class="m-contact-row" href="https://www.youtube.com/@siuuuiin" target="_blank" rel="noreferrer"><span>YouTube</span><em>@siuuuiin</em></a>
+      </div>
+    </section>
+
+    <footer class="m-footer">
+      <p>Hong Suin · Web Designer · 2026</p>
+    </footer>
+
+  </div>
+
+  <!-- 모바일 이미지 라이트박스 (미리보기 탭 시 전체화면 확대) -->
+  <div class="m-lightbox" id="mLightbox" hidden>
+    <button class="m-lightbox-close" type="button" id="mLightboxClose" aria-label="닫기">✕</button>
+    <div class="m-lightbox-scroll">
+      <img id="mLightboxImg" src="" alt="">
+    </div>
+  </div>
+
+  <!-- 고정 스티키 노트 (데스크탑 배경에 항상 표시) -->
+  <div class="desktop-sticky is-hidden" id="desktopSticky">
+    <div class="sticky-pin"></div>
+    <div class="sticky-header">읽어주세요</div>
+    <div class="sticky-content">
+      <p>중앙에 위치한 폴더를 클릭해 작업물을 열어보세요.</p>
+      <ul>
+        <li>01 Case Study — NOLL 향수 브랜드</li>
+        <li>02 App UI — 약속 메디신 픽업 앱</li>
+        <li>03 Detail Page — NÉROLIA 상세페이지</li>
+        <li>04 Detail Renewal — Teddy Bear 리뉴얼</li>
+        <li>05 SNS Campaign — 야구 굿즈 프로모션</li>
+      </ul>
+      <p class="sticky-tip">💡 상단 메뉴바 About · Contact<br>하단 Dock 아이콘을 활용해보세요.</p>
+    </div>
+  </div>
+
+  <!-- 상세 About 창 (독 얼굴 아이콘) -->
+  <section class="window detail-about-window" id="detailAboutWindow">
+    <div class="titlebar" data-drag-handle>
+      <div class="traffic">
+        <span class="traffic-dot red" data-close-window="detailAboutWindow" style="cursor:pointer;"></span>
+        <span class="traffic-dot yellow"></span>
+        <span class="traffic-dot green"></span>
+      </div>
+      <div class="window-title">Hong Suin / Resume</div>
+      <button class="close-btn" type="button" data-close-window="detailAboutWindow">Close ×</button>
+    </div>
+
+    <div class="da-body">
+      <!-- 좌측 사이드바 -->
+      <aside class="da-side">
+        <div class="da-side-top">
+          <div class="da-avatar">HS</div>
+          <strong class="da-name">홍수인</strong>
+          <span class="da-role">Web Designer</span>
+        </div>
+        <div class="da-side-section">
+          <p class="da-side-label">Contact</p>
+          <p class="da-side-value">010-6637-4800</p>
+          <p class="da-side-value">siuuuiin@gmail.com</p>
+        </div>
+        <div class="da-side-section">
+          <p class="da-side-label">Birth</p>
+          <p class="da-side-value">2001. 01. 19</p>
+        </div>
+        <div class="da-side-divider"></div>
+        <div class="da-side-quote">
+          "보이지 않는 곳까지 꼼꼼해야 진짜 디자인입니다."
+        </div>
+      </aside>
+
+      <!-- 우측 스크롤 영역 -->
+      <div class="da-scroll">
+
+        <div class="da-grid-row">
+          <div class="da-block">
+            <h4 class="da-block-title">Education</h4>
+            <div class="da-list">
+              <div class="da-list-item"><span>옥정고등학교 졸업</span><em>2020. 02</em></div>
+              <div class="da-list-item"><span>인덕대학교 디지털산업디자인학과 중퇴</span><em>2021. 05</em></div>
+            </div>
+          </div>
+          <div class="da-block">
+            <h4 class="da-block-title">Work Experience</h4>
+            <div class="da-list">
+              <div class="da-list-item"><span>(주)은진상사</span><em>2025. 11 – 2026. 01</em></div>
+            </div>
+          </div>
+          <div class="da-block">
+            <h4 class="da-block-title">Activities</h4>
+            <div class="da-list">
+              <div class="da-list-item"><span>ChatGPT 활용 디지털 마케팅 전문가 양성과정</span><em>2025. 03–06</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="da-grid-row da-grid-row--2">
+          <div class="da-block">
+            <h4 class="da-block-title">Certificate</h4>
+            <div class="da-list">
+              <div class="da-list-item"><span>웹디자인개발기능사</span><em>2023. 04. 19</em></div>
+              <div class="da-list-item"><span>컴퓨터그래픽기능사</span><em>2022. 12. 09</em></div>
+              <div class="da-list-item"><span>GTQi 1급</span><em>2021. 11. 12</em></div>
+              <div class="da-list-item"><span>GTQ 1급</span><em>2021. 08. 13</em></div>
+              <div class="da-list-item"><span>ITQ 한글엑셀</span><em>2010. 09. 17</em></div>
+              <div class="da-list-item"><span>ITQ 한글파워포인트</span><em>2010. 07. 06</em></div>
+              <div class="da-list-item"><span>ITQ 아래한글</span><em>2010. 06. 01</em></div>
+            </div>
+          </div>
+          <div class="da-block">
+            <h4 class="da-block-title">Skill</h4>
+            <ul class="da-skills">
+              <li><span>Adobe Illustrator</span><span class="da-bar"><span style="width:92%"></span></span></li>
+              <li><span>Adobe Photoshop</span><span class="da-bar"><span style="width:90%"></span></span></li>
+              <li><span>Figma</span><span class="da-bar"><span style="width:85%"></span></span></li>
+              <li><span>Adobe Lightroom</span><span class="da-bar"><span style="width:68%"></span></span></li>
+              <li><span>Visual Studio Code</span><span class="da-bar"><span style="width:65%"></span></span></li>
+              <li><span>Adobe Indesign</span><span class="da-bar"><span style="width:38%"></span></span></li>
+              <li><span>Adobe XD</span><span class="da-bar"><span style="width:42%"></span></span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

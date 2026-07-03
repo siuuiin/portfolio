@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order — NOLL</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="order-body">
+  <div class="noise"></div>
+
+  <header class="detail-nav detail-commerce-nav">
+    <div class="nav-left">
+      <a href="index.html" class="brand-mark">NOLL</a>
+    </div>
+    <nav class="detail-nav-links" aria-label="order navigation">
+      <button class="nav-menu" type="button" aria-label="메뉴 열기">Menu</button>
+      <a href="index.html#scents">Scents</a>
+      <a href="index.html">Back to main</a>
+    </nav>
+    <div class="nav-utility">
+      <form class="nav-search" role="search" data-search-form>
+        <button class="nav-search-trigger" type="button" data-search-toggle aria-expanded="false">Search</button>
+        <div class="nav-search-box" aria-hidden="true">
+          <input type="search" data-search-input placeholder="Search" autocomplete="off" />
+          <button class="nav-search-submit" type="submit" aria-label="검색하기">⌕</button>
+        </div>
+      </form>
+      <button class="detail-cart" type="button" data-cart-open>Cart <span data-cart-count>0</span></button>
+    </div>
+  </header>
+
+  <main class="order-page">
+    <section class="order-hero">
+      <p class="eyebrow">Order</p>
+      <h1>Complete your quiet ritual.</h1>
+      <p>장바구니에 담긴 제품을 확인하고 주문 정보를 입력하는 결제 페이지입니다. 실제 결제 연동 전의 프론트 화면용 구조로 제작했습니다.</p>
+    </section>
+
+    <section class="order-layout" aria-label="주문 및 결제 정보">
+      <form class="order-form" data-order-form>
+        <div class="order-block">
+          <div class="order-block-head">
+            <span>01</span>
+            <h2>Contact</h2>
+          </div>
+          <label>
+            Name
+            <input type="text" name="name" placeholder="홍수인" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="noll@example.com" required />
+          </label>
+          <label>
+            Phone
+            <input type="tel" name="phone" placeholder="010-0000-0000" required />
+          </label>
+        </div>
+
+        <div class="order-block">
+          <div class="order-block-head">
+            <span>02</span>
+            <h2>Shipping</h2>
+          </div>
+          <label>
+            Address
+            <input type="text" name="address" placeholder="배송지를 입력해주세요" required />
+          </label>
+          <label>
+            Detail address
+            <input type="text" name="addressDetail" placeholder="상세 주소" />
+          </label>
+          <label>
+            Message
+            <textarea name="message" placeholder="배송 요청사항을 입력해주세요"></textarea>
+          </label>
+        </div>
+
+        <div class="order-block">
+          <div class="order-block-head">
+            <span>03</span>
+            <h2>Payment</h2>
+          </div>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="card" checked />
+              <span>Card</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="kakaopay" />
+              <span>Kakao Pay</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="bank" />
+              <span>Bank transfer</span>
+            </label>
+          </div>
+        </div>
+
+        <button class="order-submit" type="submit">Place order</button>
+        <p class="order-complete" data-order-complete hidden>주문 화면 확인용 메시지입니다. 실제 결제 모듈은 아직 연결되어 있지 않습니다.</p>
+      </form>
+
+      <aside class="order-summary">
+        <div class="summary-head">
+          <p class="eyebrow">Summary</p>
+          <h2>Your cart</h2>
+        </div>
+        <p class="order-empty" data-order-empty>장바구니가 비어 있습니다. 제품을 담은 뒤 다시 확인해주세요.</p>
+        <div class="order-list" data-order-list></div>
+        <div class="order-total-lines">
+          <div><span>Subtotal</span><strong data-order-subtotal>₩0</strong></div>
+          <div><span>Shipping</span><strong>₩0</strong></div>
+          <div class="order-grand"><span>Total</span><strong data-order-total>₩0</strong></div>
+        </div>
+        <a class="summary-back" href="index.html#scents">Continue shopping</a>
+      </aside>
+    </section>
+  </main>
+
+  <aside class="cart-panel" data-cart-panel aria-label="shopping cart">
+    <div>
+      <div class="cart-head">
+        <h3>Cart</h3>
+        <button class="cart-close" type="button" data-cart-close aria-label="장바구니 닫기">×</button>
+      </div>
+      <p class="cart-empty" data-cart-empty>아직 장바구니에 담긴 제품이 없습니다.</p>
+      <div class="cart-list" data-cart-list></div>
+    </div>
+    <button class="checkout" type="button" data-go-order>Order</button>
+  </aside>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUSK — Detail Page</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="detail-body pdp-body">
+  <div class="noise"></div>
+
+  <header class="detail-nav pdp-nav detail-commerce-nav">
+    <div class="nav-left">
+      <a href="index.html" class="brand-mark">NOLL</a>
+    </div>
+    <nav class="detail-nav-links" aria-label="detail navigation">
+      <button class="nav-menu" type="button" aria-label="메뉴 열기">Menu</button>
+      <a href="index.html#scents">Scents</a>
+      <a href="index.html#story">Story</a>
+      <a href="index.html">Back to main</a>
+    </nav>
+    <div class="nav-utility">
+      <form class="nav-search" role="search" data-search-form>
+        <button class="nav-search-trigger" type="button" data-search-toggle aria-expanded="false">Search</button>
+        <div class="nav-search-box" aria-hidden="true">
+          <input type="search" data-search-input placeholder="Search" autocomplete="off" />
+          <button class="nav-search-submit" type="submit" aria-label="검색하기">⌕</button>
+        </div>
+      </form>
+      <button class="detail-cart" type="button" data-cart-open>Cart <span data-cart-count>0</span></button>
+    </div>
+  </header>
+
+  <main class="detail-page commerce-detail-page">
+    <section class="pdp-section" data-product-panel>
+      <div class="pdp-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#scents">Fragrance</a><span>/</span><strong>NOLL 03 DUSK</strong></div>
+      <div class="pdp-grid">
+
+        <div class="pdp-main-media">
+          <img src="assets/pdp-03-dusk.webp" alt="NOLL 03 DUSK perfume bottle" />
+        </div>
+
+        <section class="pdp-info" aria-label="product information">
+          <p class="pdp-kicker">Eau de parfum / 50 ml</p>
+          <h1>NOLL 03 DUSK</h1>
+          <div class="pdp-rating" aria-label="rating"><span>★★★★★</span><strong>4.7</strong><a href="#detail-content">16 reviews</a></div>
+          <p class="pdp-desc">늦은 오후의 잔향처럼 낮고 깊게 남는 향. 핑크 페퍼, 드라이 우즈, 앰버와 통카빈의 차분한 무드입니다.</p>
+          <div class="pdp-price"><strong>₩89,000</strong><span>50.0 ml</span></div>
+
+          <div class="pdp-size-grid single-size" aria-label="available size">
+            <button class="is-selected" type="button" aria-pressed="true">50.0 ml</button>
+          </div>
+
+          <div class="pdp-buy-row">
+            <div class="qty-control" data-qty-control aria-label="quantity selector">
+              <button type="button" data-qty-minus aria-label="수량 줄이기">−</button>
+              <span data-qty-value>1</span>
+              <button type="button" data-qty-plus aria-label="수량 늘리기">＋</button>
+            </div>
+            <button class="pdp-add" type="button" data-add-cart data-name="NOLL 03 DUSK" data-price="89000">Add to bag</button>
+          </div>
+
+
+          <div class="pdp-summary-block">
+            <h2>Summary</h2>
+            <p>DUSK는 저녁의 빛처럼 낮게 깔리는 앰버와 드라이 우즈의 잔향을 담았습니다. 핑크 페퍼의 선명함 뒤로 통카빈과 머스크가 조용하게 남습니다.</p>
+          </div>
+
+          <div class="pdp-accordions">
+            <details open>
+              <summary>Product details</summary>
+              <p>Genderless eau de parfum. 50 ml. Made for a quiet, minimal, urban-natural mood.</p>
+            </details>
+            <details>
+              <summary>Notes</summary>
+              <div class="pdp-note-tags"><span>Neroli</span><span>Pink Pepper</span><span>Clove</span><span>Dry Woods</span><span>Labdanum</span><span>Amber</span><span>Tonka Bean</span><span>Musk</span></div>
+            </details>
+            <details>
+              <summary>How to use</summary>
+              <p>손목, 목덜미, 옷깃에 가볍게 분사해 주세요. 피부의 온도와 닿으면서 잔향이 자연스럽게 정돈됩니다.</p>
+            </details>
+            <details>
+              <summary>Mood</summary>
+              <p>Muted spice / Amber / Late afternoon</p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="detail-content" class="detail-image-wrap" aria-label="NOLL 03 DUSK full detail page">
+      <img src="assets/noll-03-dusk-detail.webp" alt="NOLL 03 DUSK 상세페이지" />
+    </section>
+  </main>
+
+  <aside class="cart-panel" data-cart-panel aria-label="shopping cart">
+    <div>
+      <div class="cart-head">
+        <h3>Cart</h3>
+        <button class="cart-close" type="button" data-cart-close aria-label="장바구니 닫기">×</button>
+      </div>
+      <p class="cart-empty" data-cart-empty>아직 장바구니에 담긴 제품이 없습니다.</p>
+      <div class="cart-list" data-cart-list></div>
+    </div>
+    <button class="checkout" type="button" data-go-order>Order</button>
+  </aside>
+
+  <script src="main.js"></script>
+</body>
+</html>
