@@ -7,6 +7,8 @@
         role:'브랜드 기획 · 웹 디자인 · 아트디렉션',
         tools:'Figma · HTML · CSS · AI 이미지 툴',
         description:'가상 니치 향수 브랜드 NOLL — 브랜드가 없는 상태에서 시작해 콘셉트 정의, 비주얼 시스템, 웹 UI 설계, 실제 동작하는 웹사이트 구현까지 혼자 끌고 간 케이스 스터디입니다.',
+        mobileDesc:'아무것도 없는 상태에서 시작한 가상 니치 향수 브랜드. 콘셉트 정의부터 실제로 동작하는 웹사이트까지 혼자 완성한 케이스 스터디입니다.',
+        mAccent:'#c9b28e',
         thumbnail:'assets/outcome-noll-laptop-mockup.webp',
         mobileGallery:[
           'assets/noll-brand-05-product-lineup.webp',
@@ -29,6 +31,8 @@
         role:'서비스 기획 · 모바일 UI 디자인 · HTML/CSS/JS 프로토타입',
         tools:'Figma · HTML · CSS · JavaScript · AI',
         description:'위치 기반 약국 보유 약 확인부터 증상별 약 찾기, 약국 리워드, 장바구니, 픽업 예약까지 이어지는 메디신 딜리버리 서비스 앱 프로젝트입니다.',
+        mobileDesc:'약국마다 다른 가격, 가봐야 아는 재고. 방문 전에 미리 확인하고 픽업 예약까지 끝내는 약국 앱을 기획하고 디자인했습니다.',
+        mAccent:'#96c4a4',
         colorA:'#f2f8ef',
         colorB:'#4f8f63',
         thumbnail:'assets/app-ui/02-search.webp',
@@ -81,6 +85,8 @@
         role:'기획 · AI 이미지 디렉션 · 상세페이지 디자인 · 카피라이팅',
         tools:'ChatGPT · ImageFX · Photoshop · Lightroom · Figma',
         description:'존재하지 않는 고체형 퍼퓸 탈취제 브랜드 NÉROLIA를 새로 만들고, 그 브랜드의 첫 상세페이지를 완성까지 구현한 프로젝트입니다. "향으로 기억되는 공간"이라는 한 줄의 콘셉트에서 출발해, 실제 커머스에 올려도 될 완성도의 페이지로 마무리했습니다.',
+        mobileDesc:'"향으로 기억되는 공간" — 존재하지 않는 퍼퓸 탈취제 브랜드를 만들고, AI와 협업해 커머스 수준의 상세페이지로 완성했습니다.',
+        mAccent:'#e0c47c',
         thumbnail:'assets/nerolia-detail-preview-top.webp',
         detailImage:'assets/nerolia-detail-preview-top.webp',
         fullImage:'assets/nerolia-detail-full-stitched.webp',
@@ -97,6 +103,8 @@
         role:'상세페이지 리뉴얼 기획 · 정보 구조화 · 커머스 레이아웃 · 100% 단독 작업',
         tools:'Photoshop · Illustrator · Figma · AI 이미지 툴',
         description:'프로야구 선수 테디베어 굿즈 상세페이지를 리뉴얼한 프로젝트입니다. 기존 상세페이지의 정보 흐름과 비주얼 톤을 재정비해, 팬 굿즈의 매력과 구매 포인트가 더 직관적으로 전달되도록 구성했습니다.',
+        mobileDesc:'프로야구 테디베어 굿즈 상세페이지 리뉴얼. 정보 구조와 비주얼 톤을 다시 잡아, 구매 포인트가 가장 먼저 읽히도록 만들었습니다.',
+        mAccent:'#a9c4e6',
         thumbnail:'assets/after-detail/after-01.png',
         detailImage:'assets/after-detail/after-01.png',
         fullImage:'assets/teddy-detail-after-full.png',
@@ -133,6 +141,8 @@
         role:'SNS 기획 · 비주얼 디자인 · 굿즈 프로모션',
         tools:'Photoshop · Illustrator · Figma',
         description:'프로야구 선수 굿즈 증정 이벤트를 위한 인스타그램 프로모션 비주얼 세트입니다. 선수별 이슈와 구단 컬러를 활용해 모바일 피드에서 즉각 인식되는 캠페인 비주얼로 구성했습니다. 콘텐츠 기획부터 구도 설계, 디자인까지 단독으로 진행했습니다.',
+        mobileDesc:'프로야구 굿즈 이벤트 인스타그램 캠페인. 선수별 이슈와 구단 컬러를 살려, 피드에서 바로 눈에 들어오는 비주얼 세트를 만들었습니다.',
+        mAccent:'#d4a28d',
         thumbnail:'assets/sns-haemin-01.webp',
         gallery:[
           'assets/sns-haemin-01.webp','assets/sns-haemin-02.webp','assets/sns-haemin-03.webp','assets/sns-haemin-04.webp',
@@ -1393,6 +1403,26 @@
       const welcomePhase = document.getElementById('welcomePhase');
       const bootBar     = document.getElementById('bootBar');
       const bootSkip    = document.getElementById('bootSkip');
+
+      // 모바일: mac 부팅 대신 에디토리얼 로더 (워드마크 + 프로그레스 라인)
+      if (window.innerWidth < 820) {
+        if (bootScreen) bootScreen.remove();
+        const loader = document.getElementById('mLoader');
+        const fill = document.getElementById('mLoaderFill');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const done = () => {
+          document.body.classList.add('m-booted');
+          if (loader) {
+            loader.classList.add('is-done');
+            setTimeout(() => loader.remove(), 800);
+          }
+        };
+        if (!loader || reduce) { done(); return; }
+        requestAnimationFrame(() => { if (fill) fill.style.width = '100%'; });
+        setTimeout(done, 1650);
+        return;
+      }
+
       if (!bootScreen) return;
 
       let finished = false;
@@ -1446,11 +1476,19 @@
     const mLightboxClose = document.getElementById('mLightboxClose');
     let mLightboxLastFocus = null;
 
-    function openMobileLightbox(src, alt) {
+    function openMobileLightbox(src, alt, caption) {
       if (!mLightbox || !mLightboxImg || !src) return;
       mLightboxImg.src = src;
       mLightboxImg.alt = alt || '';
+      const cap = document.getElementById('mLightboxCaption');
+      if (cap) {
+        cap.textContent = caption || alt || '';
+        cap.hidden = !(caption || alt);
+      }
       mLightbox.hidden = false;
+      // 세로로 긴 이미지도 항상 맨 위부터 보이도록 스크롤 초기화
+      const scroller = document.getElementById('mLightboxScroll');
+      if (scroller) scroller.scrollTop = 0;
       document.body.style.overflow = 'hidden';
       mLightboxLastFocus = document.activeElement;
       mLightboxClose && mLightboxClose.focus();
@@ -1483,6 +1521,7 @@
       if (window.innerWidth < 820) {
         mobilePortfolio.style.display = 'block';
         if (desk) desk.style.display = 'none';
+        initMobile(); // 데스크톱 → 모바일 리사이즈 시에도 렌더 보장
       } else {
         mobilePortfolio.style.display = 'none';
         if (desk) desk.style.display = '';
@@ -1492,102 +1531,230 @@
     window.addEventListener('resize', checkMobile);
     initMobile();
 
-    // ===== 모바일 포트폴리오 초기화 =====
+    // ===== 모바일 포트폴리오 초기화 (Editorial Index) =====
     function initMobile() {
       if (window.innerWidth >= 820) return;
-      const list = document.getElementById('mProjectList');
+      const list = document.getElementById('mIndexList');
       if (!list || list.dataset.rendered) return;
       list.dataset.rendered = 'true';
 
       const mobileProjects = projects.filter(p => !p.draftCase);
 
-      list.innerHTML = mobileProjects.map(project => {
-        const tags = (project.tags || []).slice(0, 3).map(t => `<span>${t}</span>`).join('');
+      // 목차 표기용 이름 (라벨 기준: 큰 제목 / 부제)
+      const displayNames = {
+        'NOLL':    ['NOLL', '니치 향수 — 브랜드 & 웹사이트'],
+        '약속':     ['약속', '약국 픽업 앱 — UX / UI'],
+        'NEROLIA': ['NÉROLIA', '퍼퓸 탈취제 — 콘셉트 상세페이지'],
+        'TEDDY':   ['Teddy Bear', '야구 굿즈 — 상세페이지 리뉴얼'],
+        'SNS':     ['SNS Campaign', '야구 굿즈 — 인스타그램 캠페인']
+      };
+
+      // 미리보기 한 컷 (라벨 배지 옵션)
+      const shot = (src, full, caption, label, isAfter) => `
+        <figure class="m-shot">
+          <img src="${src}" data-full="${full || src}" data-caption="${caption}"
+            alt="${caption}" loading="lazy" role="button" tabindex="0">
+          ${label ? `<figcaption${isAfter ? ' class="is-after"' : ''}>${label}</figcaption>` : ''}
+        </figure>`;
+
+      list.innerHTML = mobileProjects.map((project, idx) => {
+        const no = String(idx + 1).padStart(2, '0');
+        const names = displayNames[project.label] || [project.title, project.type];
         const highlights = (project.highlights || []).map(h => `<li>${h}</li>`).join('');
-        const desc = (project.description || '').length > 75
-          ? project.description.slice(0, 75) + '…'
-          : (project.description || '');
+        const desc = project.mobileDesc || project.description || '';
 
         let previews = '';
-        if (project.mobileGallery) {
-          previews = project.mobileGallery.slice(0, 4).map(s =>
-            `<img src="${s}" data-full="${s}" alt="${project.title}" loading="lazy" role="button" tabindex="0">`).join('');
-        } else if (project.gallery) {
-          previews = project.gallery.slice(0, 4).map(s =>
-            `<img src="${s}" data-full="${s}" alt="${project.title}" loading="lazy" role="button" tabindex="0">`).join('');
+        let previewNote = '';
+        let extraBtn = '';
+
+        if (project.gallery) {
+          // SNS 캠페인 — 전체 컷 노출
+          previews = project.gallery.map((s, i) =>
+            shot(s, s, `${project.title} · ${String(i + 1).padStart(2, '0')} / ${project.gallery.length}`)).join('');
+          previewNote = `캠페인 비주얼 전체 ${project.gallery.length}컷 — 옆으로 넘겨보세요`;
+        } else if (project.beforeImages && project.afterImages) {
+          // Teddy Bear — Before / After 라벨 컷
+          previews =
+            project.beforeImages.map((s, i) => shot(s, s, `${project.title} · Before ${i + 1}`, `Before ${String(i + 1).padStart(2, '0')}`, false)).join('') +
+            project.afterImages.map((s, i) => shot(s, s, `${project.title} · After ${i + 1}`, `After ${String(i + 1).padStart(2, '0')}`, true)).join('');
+          previewNote = 'Before → After 순서 — 옆으로 넘겨보세요';
+          if (project.fullImage) {
+            extraBtn = `<button class="ed-cta is-ghost" type="button" data-lightbox-full="${project.fullImage}" data-lightbox-caption="${project.title} — 리뉴얼 상세페이지 전체">리뉴얼 상세페이지 전체 보기</button>`;
+          }
         } else if (project.yakCase) {
-          previews = ['assets/app-ui/01-loading.webp','assets/app-ui/02-search.webp','assets/app-ui/04-pharmacy-detail.webp']
-            .map(s => `<img src="${s}" data-full="${s}" alt="앱 화면" loading="lazy" role="button" tabindex="0">`).join('');
+          previews = [
+            ['assets/app-ui/01-loading.webp', '로딩'],
+            ['assets/app-ui/02-search.webp', '약 검색'],
+            ['assets/app-ui/03-result.webp', '검색 결과'],
+            ['assets/app-ui/04-pharmacy-detail.webp', '약국 상세'],
+            ['assets/app-ui/06-reservation-01.webp', '픽업 예약'],
+            ['assets/app-ui/09-complete.webp', '예약 완료']
+          ].map(([s, l]) => shot(s, s, `${project.title} · ${l}`, l)).join('');
+          previewNote = '핵심 플로우 6개 화면 — 옆으로 넘겨보세요';
+        } else if (project.mobileGallery) {
+          previews = project.mobileGallery.map(s => shot(s, s, project.title)).join('');
+          previewNote = '브랜드 무드와 웹 화면 미리보기';
         } else if (project.detailImage) {
           const fullSrc = project.fullImage || project.detailImage;
-          previews = `<img src="${project.detailImage}" data-full="${fullSrc}" alt="${project.title}" loading="lazy" role="button" tabindex="0">`;
+          previews = shot(project.detailImage, fullSrc, `${project.title} — 상세페이지`, '상세페이지');
+          previewNote = '탭하면 상세페이지 전체를 위에서부터 볼 수 있어요';
+          if (project.fullImage) {
+            extraBtn = `<button class="ed-cta is-ghost" type="button" data-lightbox-full="${project.fullImage}" data-lightbox-caption="${project.title} — 상세페이지 전체">상세페이지 전체 보기</button>`;
+          }
         }
 
         const liveButton = project.liveLink
-          ? `<a class="m-card-live" href="${project.liveLink}" target="_blank" rel="noreferrer">웹사이트 열기 ↗</a>`
+          ? `<a class="ed-cta" href="${project.liveLink}" target="_blank" rel="noreferrer">실제 동작하는 웹사이트 열기 ↗</a>`
           : '';
 
         return `
-          <div class="m-project-card"
-            style="--m-color:${project.colorB||'#596f91'};--m-bg:${project.colorA||'#f0f4f8'}">
-            <div class="m-card-thumb" style="background:${project.colorA}">
-              <img src="${project.thumbnail}" alt="${project.title}" loading="lazy">
-            </div>
-            <div class="m-card-body">
-              <span class="m-card-type">${project.type}</span>
-              <h3 class="m-card-title">${project.title}</h3>
-              <p class="m-card-desc">${desc}</p>
-              <button class="m-card-toggle" type="button">자세히 보기 <span>↓</span></button>
-            </div>
-            <div class="m-card-detail" hidden>
-              <div class="m-card-meta">
-                <div><span>연도</span><em>${project.year}</em></div>
-                <div><span>유형</span><em>${project.type}</em></div>
-                <div><span>역할</span><em>${project.role}</em></div>
-                <div><span>툴</span><em>${project.tools}</em></div>
+          <article class="ed-item">
+            <button class="ed-item-head" type="button" aria-expanded="false">
+              <span class="ed-item-ghost" aria-hidden="true">${no}</span>
+              <span class="ed-item-titles">
+                <strong class="ed-item-title">${names[0]}</strong>
+                <span class="ed-item-sub">${names[1]}</span>
+              </span>
+              <span class="ed-item-side">
+                <span class="ed-item-year">${project.year}</span>
+                <span class="ed-item-plus" aria-hidden="true"></span>
+              </span>
+            </button>
+            <div class="ed-item-body" hidden>
+              <p class="ed-item-desc">${desc}</p>
+              ${previews ? `<div class="ed-shots">${previews}</div>` : ''}
+              ${previewNote ? `<p class="ed-shots-note">${previewNote}</p>` : ''}
+              ${highlights ? `<ul class="ed-points">${highlights}</ul>` : ''}
+              <div class="ed-item-meta">
+                <div><span>Role</span><em>${project.role}</em></div>
+                <div><span>Tools</span><em>${project.tools}</em></div>
               </div>
-              ${tags ? `<div class="m-card-tags">${tags}</div>` : ''}
-              ${highlights ? `<ul class="m-card-highlights">${highlights}</ul>` : ''}
-              ${previews ? `<div class="m-card-previews">${previews}</div>` : ''}
+              ${extraBtn}
               ${liveButton}
             </div>
-          </div>`;
+          </article>`;
       }).join('');
 
       // 미리보기 이미지 탭 → 전체화면 라이트박스
-      list.querySelectorAll('.m-card-previews img[data-full]').forEach(img => {
-        img.addEventListener('click', () => openMobileLightbox(img.dataset.full, img.alt));
+      list.querySelectorAll('.ed-shots img[data-full]').forEach(img => {
+        const open = () => openMobileLightbox(img.dataset.full, img.alt, img.dataset.caption);
+        img.addEventListener('click', open);
         img.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openMobileLightbox(img.dataset.full, img.alt);
-          }
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
         });
       });
 
-      // 카드 토글
-      list.querySelectorAll('.m-card-toggle').forEach(btn => {
+      // 전체 상세페이지 보기 버튼 → 라이트박스
+      list.querySelectorAll('[data-lightbox-full]').forEach(btn => {
+        btn.addEventListener('click', () =>
+          openMobileLightbox(btn.dataset.lightboxFull, btn.dataset.lightboxCaption || '', btn.dataset.lightboxCaption));
+      });
+
+      // 목차 아코디언 (부드러운 높이 전환 + 내부 스태거)
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      list.querySelectorAll('.ed-item-head').forEach(btn => {
         btn.addEventListener('click', () => {
-          const card = btn.closest('.m-project-card');
-          const detail = card.querySelector('.m-card-detail');
-          const arrow = btn.querySelector('span');
-          const isOpen = !detail.hidden;
-          detail.hidden = isOpen;
-          if (arrow) arrow.textContent = isOpen ? '↓' : '↑';
-          btn.childNodes[0].textContent = isOpen ? '자세히 보기 ' : '접기 ';
-          if (!isOpen) {
-            setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+          const item = btn.closest('.ed-item');
+          const body = item.querySelector('.ed-item-body');
+          if (item.dataset.animating) return;
+          const canAnimate = typeof body.animate === 'function' && !reduceMotion;
+          const isOpen = !body.hidden;
+
+          if (!canAnimate) {
+            body.hidden = isOpen;
+            item.classList.toggle('is-open', !isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+            return;
+          }
+
+          item.dataset.animating = '1';
+          if (isOpen) {
+            item.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+            const h = body.scrollHeight;
+            body.style.overflow = 'hidden';
+            const anim = body.animate(
+              [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+              { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)' }
+            );
+            anim.onfinish = () => {
+              body.hidden = true;
+              body.style.overflow = '';
+              delete item.dataset.animating;
+            };
+          } else {
+            body.hidden = false;
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+            const h = body.scrollHeight;
+            body.style.overflow = 'hidden';
+            const anim = body.animate(
+              [{ height: '0px', opacity: .4 }, { height: h + 'px', opacity: 1 }],
+              { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' }
+            );
+            Array.from(body.children).forEach((child, i) => {
+              child.animate(
+                [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+                { duration: 460, delay: 90 + i * 55, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }
+              );
+            });
+            anim.onfinish = () => {
+              body.style.overflow = '';
+              delete item.dataset.animating;
+              setTimeout(() => item.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 30);
+            };
           }
         });
       });
 
-      // 카드 순차 등장
-      const cards = list.querySelectorAll('.m-project-card');
-      cards.forEach((card, i) => {
-        setTimeout(() => {
-          card.classList.add('m-card-visible');
-        }, 100 + i * 80);
-      });
+      // 스크롤 리빌 (목차 행 · About · Contact · 푸터)
+      const revTargets = [
+        ...list.querySelectorAll('.ed-item'),
+        ...document.querySelectorAll('.ed-about > *, .ed-contact > *, .ed-foot p')
+      ];
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        revTargets.forEach(el => el.classList.add('ed-rev'));
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-in');
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: .06, rootMargin: '0px 0px -5% 0px' });
+        revTargets.forEach(el => io.observe(el));
+      }
+
+      // 스크롤 디테일: 마스트헤드 숨김/노출 + 표지 패럴랙스
+      const masthead = document.querySelector('.ed-masthead');
+      const statement = document.querySelector('.ed-statement');
+      let lastY = window.scrollY;
+      let ticking = false;
+      function onMobileScroll() {
+        ticking = false;
+        if (window.innerWidth >= 820) return;
+        const y = window.scrollY;
+        if (masthead) {
+          if (y > 90 && y > lastY + 4) masthead.classList.add('is-hidden');
+          else if (y < lastY - 4 || y <= 90) masthead.classList.remove('is-hidden');
+        }
+        if (statement && !reduceMotion) {
+          const p = Math.min(y / (window.innerHeight * .7), 1);
+          statement.style.transform = 'translateY(' + (y * .16).toFixed(1) + 'px)';
+          statement.style.opacity = String(Math.max(1 - p * .9, .1));
+        }
+        lastY = y;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(onMobileScroll); }
+      }, { passive: true });
+
+      // 로더 종료 훅 폴백 (오류 대비 — 어떤 경우에도 콘텐츠는 노출)
+      if (!document.getElementById('bootScreen') && !document.getElementById('mLoader')) {
+        document.body.classList.add('m-booted');
+      } else {
+        setTimeout(() => document.body.classList.add('m-booted'), 6800);
+      }
     }
 
     function updateTopbarClock() {
@@ -1682,3 +1849,4 @@
     })();
 
     // Work Archive 자동 오픈은 부팅 시퀀스에서 노트 등장 이후로 처리됨
+    // (mobile portfolio refresh: 2026-07-03)

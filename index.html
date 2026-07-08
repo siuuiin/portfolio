@@ -6,6 +6,9 @@
   <title>Hong Suin · Web Designer Portfolio 2025</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" media="(max-width: 819px)" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gowun+Batang:wght@400;700&display=swap" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -1196,74 +1199,88 @@
         </div>
       </div>
     </section>
-  <!-- ===== 모바일 포트폴리오 ===== -->
+  <!-- ===== 모바일 포트폴리오 : Editorial Index ===== -->
   <div id="mobilePortfolio" class="m-wrap">
 
-    <nav class="m-nav">
-      <span class="m-logo">Hong Suin</span>
-      <a class="m-nav-contact" href="mailto:siuuuiin@gmail.com">Contact</a>
-    </nav>
+    <!-- 모바일 전용 로더 (데스크톱은 macOS 부팅 유지) -->
+    <div class="m-loader" id="mLoader" aria-hidden="true">
+      <div class="m-loader-inner">
+        <span class="m-loader-name">Hong Suin</span>
+        <span class="m-loader-bar"><i id="mLoaderFill"></i></span>
+        <span class="m-loader-tag">Portfolio 2026 — 보이지 않는 곳까지 꼼꼼하게</span>
+      </div>
+    </div>
 
-    <!-- Hero -->
-    <section class="m-hero">
-      <div class="m-hero-content">
-        <div class="m-hero-avatar">HS</div>
-        <h1 class="m-name">홍수인</h1>
-        <p class="m-role">Web Designer</p>
-        <p class="m-tagline">브랜드 톤 설계부터 프론트엔드 구현까지 직접 합니다.<br>브랜딩 · 웹 UI · 앱 UX · AI 협업</p>
-      </div>
-      <div class="m-scroll-hint">
-        <span>scroll</span>
-        <div class="m-scroll-line"></div>
-      </div>
+    <header class="ed-masthead">
+      <span class="ed-mast-name">Hong Suin</span>
+      <a class="ed-mast-contact" href="mailto:siuuuiin@gmail.com">Contact</a>
+    </header>
+
+    <!-- 표지 -->
+    <section class="ed-cover" aria-label="소개">
+      <p class="ed-cover-kicker ed-fade" style="--d:.1s">Web Designer — Portfolio 2026</p>
+      <h1 class="ed-statement">
+        <span class="ed-line"><span class="ed-line-inner" style="--d:.26s">보이지 않는</span></span>
+        <span class="ed-line"><span class="ed-line-inner" style="--d:.38s">곳까지 <em>꼼꼼한</em></span></span>
+        <span class="ed-line"><span class="ed-line-inner" style="--d:.5s">디자인.</span></span>
+      </h1>
+      <p class="ed-cover-line ed-fade" style="--d:.82s">홍수인 · 브랜딩부터 화면 구현까지, 다섯 개의 작업 기록</p>
+      <span class="ed-cover-ghost" aria-hidden="true">05</span>
     </section>
 
-    <!-- Works -->
-    <section class="m-section">
-      <div class="m-section-head">
-        <span class="m-section-no">01</span>
-        <h2 class="m-section-title">Works</h2>
+    <!-- 읽어주세요 메모 : 데스크톱 노트의 목소리 -->
+    <aside class="ed-note ed-fade" style="--d:.98s" aria-label="읽어주세요 메모">
+      <span class="ed-note-file">읽어주세요.txt</span>
+      <p>브랜드의 톤을 정하는 일부터 그 톤이 화면에서 작동하게 만드는 일까지 직접 합니다. 각 작업에는 왜 그렇게 결정했는지를 함께 적어두었습니다. 아래 목차에서 제목을 눌러 펼쳐보세요.</p>
+    </aside>
+
+    <!-- 작업 목차 -->
+    <section class="ed-index" aria-label="프로젝트 목차">
+      <div class="ed-index-head">
+        <span>Index</span>
+        <em>Selected Works · 2025 – 2026</em>
       </div>
-      <div id="mProjectList" class="m-project-list"></div>
+      <div id="mIndexList"></div>
     </section>
+
+    <!-- 마키 스트립 -->
+    <div class="ed-marquee" aria-hidden="true">
+      <div class="ed-marquee-track">
+        <span>Hong Suin&nbsp;—&nbsp;Web Design&nbsp;—&nbsp;Branding&nbsp;—&nbsp;Detail Page&nbsp;—&nbsp;App UX&nbsp;—&nbsp;</span>
+        <span>Hong Suin&nbsp;—&nbsp;Web Design&nbsp;—&nbsp;Branding&nbsp;—&nbsp;Detail Page&nbsp;—&nbsp;App UX&nbsp;—&nbsp;</span>
+      </div>
+    </div>
 
     <!-- About -->
-    <section class="m-section m-about-wrap">
-      <div class="m-section-head">
-        <span class="m-section-no">02</span>
-        <h2 class="m-section-title">About</h2>
-      </div>
-      <div class="m-about-inner">
-        <p class="m-about-quote">"보이지 않는 곳까지<br>꼼꼼해야 진짜 디자인입니다."</p>
-        <div class="m-about-info">
-          <div class="m-about-row"><span>Name</span><em>홍수인 Hong Suin</em></div>
-          <div class="m-about-row"><span>Role</span><em>Web Designer</em></div>
-          <div class="m-about-row"><span>Contact</span><em>010-6637-4800</em></div>
-          <div class="m-about-row"><span>Email</span><em>siuuuiin@gmail.com</em></div>
-        </div>
-        <div class="m-skills">
-          <span>Figma</span><span>Photoshop</span><span>Illustrator</span>
-          <span>HTML · CSS · JS</span><span>AI Tools</span><span>Lightroom</span>
-        </div>
+    <section class="ed-about" aria-label="About">
+      <p class="ed-about-quote">"보이지 않는 곳까지 꼼꼼해야<br>진짜 디자인입니다."</p>
+      <p class="ed-about-text">기획과 UI 설계, 상세페이지, 앱 UX, 프론트엔드 구현까지 한 흐름으로 다룹니다. 눈에 보이는 결과물만큼, 왜 그렇게 결정했는지 설명할 수 있는 작업을 지향합니다.</p>
+      <div class="ed-rows">
+        <div><span>Name</span><em>홍수인 Hong Suin</em></div>
+        <div><span>Role</span><em>Web Designer</em></div>
+        <div><span>Certificates</span><em>웹디자인기능사 · 컴퓨터그래픽스운용기능사 · GTQ 1급 · GTQi 1급 · ITQ</em></div>
+        <div><span>Tools</span><em>Figma · Photoshop · Illustrator · HTML/CSS/JS · AI Tools · Lightroom</em></div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="m-section">
-      <div class="m-section-head">
-        <span class="m-section-no">03</span>
-        <h2 class="m-section-title">Contact</h2>
-      </div>
-      <div class="m-contact-wrap">
-        <a class="m-contact-row" href="tel:01066374800"><span>Phone</span><em>010-6637-4800</em></a>
-        <a class="m-contact-row" href="mailto:siuuuiin@gmail.com"><span>Email</span><em>siuuuiin@gmail.com</em></a>
-        <a class="m-contact-row" href="https://instagram.com/siuuuuuuuuuuuuuuin" target="_blank" rel="noreferrer"><span>Instagram</span><em>@siuuuuuuuuuuuuuuin</em></a>
-        <a class="m-contact-row" href="https://www.youtube.com/@siuuuiin" target="_blank" rel="noreferrer"><span>YouTube</span><em>@siuuuiin</em></a>
+    <section class="ed-contact" aria-label="Contact">
+      <p class="ed-contact-lead">채용 · 협업 문의를<br>기다리고 있습니다.</p>
+      <a class="ed-mail" href="mailto:siuuuiin@gmail.com">
+        siuuuiin@gmail.com
+        <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 12L12 2M5 2h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="ed-links">
+        <a href="tel:01066374800">Phone</a>
+        <a href="sms:01066374800">Message</a>
+        <a href="https://instagram.com/siuuuuuuuuuuuuuuin" target="_blank" rel="noreferrer">Instagram</a>
+        <a href="https://www.youtube.com/@siuuuiin" target="_blank" rel="noreferrer">YouTube</a>
       </div>
     </section>
 
-    <footer class="m-footer">
-      <p>Hong Suin · Web Designer · 2026</p>
+    <footer class="ed-foot">
+      <p>데스크톱으로 접속하면 macOS 콘셉트의 인터랙티브 버전이 열립니다.</p>
+      <p class="ed-foot-copy">© 2026 Hong Suin · Designed &amp; built by 홍수인</p>
     </footer>
 
   </div>
@@ -1271,9 +1288,10 @@
   <!-- 모바일 이미지 라이트박스 (미리보기 탭 시 전체화면 확대) -->
   <div class="m-lightbox" id="mLightbox" hidden>
     <button class="m-lightbox-close" type="button" id="mLightboxClose" aria-label="닫기">✕</button>
-    <div class="m-lightbox-scroll">
+    <div class="m-lightbox-scroll" id="mLightboxScroll">
       <img id="mLightboxImg" src="" alt="">
     </div>
+    <p class="m-lightbox-caption" id="mLightboxCaption"></p>
   </div>
 
   <!-- 고정 스티키 노트 (데스크탑 배경에 항상 표시) -->
