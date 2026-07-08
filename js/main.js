@@ -143,10 +143,13 @@
         description:'프로야구 선수 굿즈 증정 이벤트를 위한 인스타그램 프로모션 비주얼 세트입니다. 선수별 이슈와 구단 컬러를 활용해 모바일 피드에서 즉각 인식되는 캠페인 비주얼로 구성했습니다. 콘텐츠 기획부터 구도 설계, 디자인까지 단독으로 진행했습니다.',
         mobileDesc:'프로야구 굿즈 이벤트 인스타그램 캠페인. 선수별 이슈와 구단 컬러를 살려, 피드에서 바로 눈에 들어오는 비주얼 세트를 만들었습니다.',
         mAccent:'#d4a28d',
-        thumbnail:'assets/sns-haemin-01.webp',
+        thumbnail:'assets/sns-anhyeonmin-01.webp',
         gallery:[
-          'assets/sns-haemin-01.webp','assets/sns-haemin-02.webp','assets/sns-haemin-03.webp','assets/sns-haemin-04.webp',
-          'assets/sns-gujawook-01.webp','assets/sns-gujawook-02.webp','assets/sns-kimjuwon-01.webp','assets/sns-kimjuwon-02.webp','assets/sns-anhyeonmin-01.webp','assets/sns-anhyeonmin-02.webp'
+          // 데스크톱 케이스 스터디와 동일한 순서 — 박해민 이벤트는 맨 뒤
+          'assets/sns-anhyeonmin-01.webp','assets/sns-anhyeonmin-02.webp',
+          'assets/sns-kimjuwon-01.webp','assets/sns-kimjuwon-02.webp',
+          'assets/sns-gujawook-01.webp','assets/sns-gujawook-02.webp',
+          'assets/sns-haemin-01.webp','assets/sns-haemin-02.webp','assets/sns-haemin-03.webp','assets/sns-haemin-04.webp'
         ],
         colorA:'#f4f7fb', colorB:'#596f91',
         tags:['실무 프로젝트', 'SNS Design','Event','Solo Work'],
@@ -1604,7 +1607,7 @@
         }
 
         const liveButton = project.liveLink
-          ? `<a class="ed-cta" href="${project.liveLink}" target="_blank" rel="noreferrer">실제 동작하는 웹사이트 열기 ↗</a>`
+          ? `<a class="ed-cta" href="${project.liveLink}" target="_blank" rel="noreferrer">웹사이트 둘러보기 ↗</a>`
           : '';
 
         return `

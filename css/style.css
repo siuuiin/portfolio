@@ -10463,12 +10463,12 @@ body { transition: background-color 0.3s ease, color 0.3s ease; }
   pointer-events: none;
 }
 
-/* 읽어주세요 메모 — 손으로 붙인 종이 */
+/* 소개 메모 — 손으로 붙인 종이 */
 .ed-note {
   --rot: -1.3deg;
   position: relative;
   margin: 0 26px 64px 20px;
-  padding: 24px 18px 18px;
+  padding: 20px 18px 18px;
   border: 1px solid var(--m-line-strong);
   background: rgba(244, 244, 242, .05);
   box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
@@ -10484,18 +10484,6 @@ body { transition: background-color 0.3s ease, color 0.3s ease; }
   background: rgba(244, 244, 242, .12);
   border-left: 1px solid rgba(244, 244, 242, .05);
   border-right: 1px solid rgba(244, 244, 242, .05);
-}
-.ed-note-file {
-  position: absolute;
-  top: 0;
-  left: 14px;
-  transform: translateY(-50%);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  color: var(--m-accent);
-  background: var(--m-bg);
-  padding: 2px 8px;
 }
 .ed-note p {
   font-size: 13px;
